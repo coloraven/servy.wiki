@@ -1,70 +1,79 @@
 ## Table of Contents
-1. [简介](#introduction)
-1. [快速开始（任意应用）](#quick-start-any-app)
-   1. [示例：运行简单的 HTTP 服务器](#example-run-a-simple-http-server)
-1. [Servy 如何运行你的应用](#how-servy-runs-your-app)
-1. [服务账户与权限](#service-account--permissions)
-   1. [示例：使用专用服务账户安装](#example-install-using-a-dedicated-service-account)
-1. [验证服务](#verifying-the-service)
-1. [常见问题与修复](#common-problems--fixes)
-   1. [服务启动后立即停止](#service-starts-then-stops-immediately)
-   1. [在终端中正常，作为服务却不行](#works-in-terminal-but-not-as-a-service)
-   1. [没有产生日志](#no-logs-are-produced)
-1. [提示与说明](#tips--notes)
-1. [另见](#see-also)
+
+1.  [简介](#introduction)
+2.  [快速开始（任意应用）](#quick-start-any-app)
+    1.  [示例：运行简单的 HTTP 服务器](#example-run-a-simple-http-server)
+3.  [Servy 如何运行你的应用](#how-servy-runs-your-app)
+4.  [服务账户与权限](#service-account--permissions)
+    1.  [示例：使用专用服务账户安装](#example-install-using-a-dedicated-service-account)
+5.  [验证服务](#verifying-the-service)
+6.  [常见问题与修复](#common-problems--fixes)
+    1.  [服务启动后立即停止](#service-starts-then-stops-immediately)
+    2.  [在终端中正常，作为服务却不行](#works-in-terminal-but-not-as-a-service)
+    3.  [没有产生日志](#no-logs-are-produced)
+7.  [提示与说明](#tips--notes)
+8.  [另见](#see-also)
 
 ### [JavaScript 与 TypeScript 运行时](#javascript--typescript-runtimes-1)
-1. [Node.js / Next.js / Express](#run-a-nodejs--nextjs--express-app-as-a-service)
-1. [Deno](#run-a-deno-app-as-a-service)
-1. [Bun](#run-a-bun-app-as-a-service)
+
+1.  [Node.js / Next.js / Express](#run-a-nodejs--nextjs--express-app-as-a-service)
+2.  [Deno](#run-a-deno-app-as-a-service)
+3.  [Bun](#run-a-bun-app-as-a-service)
 
 ### [容器与基础设施](#containers--infrastructure-1)
-1. [Docker](#run-a-docker-container-as-a-service)
-1. [Docker Compose](#run-a-docker-compose-stack-as-a-service)
-1. [Nginx](#run-an-nginx-web-server-as-a-service)
-1. [Redis](#run-a-redis-server-as-a-service)
-1. [PocketBase](#run-a-pocketbase-instance-as-a-service)
+
+1.  [Docker](#run-a-docker-container-as-a-service)
+2.  [Docker Compose](#run-a-docker-compose-stack-as-a-service)
+3.  [Nginx](#run-an-nginx-web-server-as-a-service)
+4.  [Redis](#run-a-redis-server-as-a-service)
+5.  [PocketBase](#run-a-pocketbase-instance-as-a-service)
 
 ### [AI 与现代工具](#ai--modern-tools-1)
-1. [Ollama AI 实例](#run-an-ollama-ai-instance-as-a-service)
-1. [Ghost CMS](#run-a-ghost-cms-instance-as-a-service)
+
+1.  [Ollama AI 实例](#run-an-ollama-ai-instance-as-a-service)
+2.  [Ghost CMS](#run-a-ghost-cms-instance-as-a-service)
 
 ### [编译型语言](#compiled-languages-1)
-1. [Go](#run-a-go-app-as-a-service)
-1. [Rust](#run-a-rust-app-as-a-service)
-1. [C / C++](#run-a-c--c-compiled-app-as-a-service)
-1. [Zig](#run-a-zig-app-as-a-service)
-1. [Pascal / Delphi](#run-a-pascal--delphi-app-as-a-service)
-1. [Fortran](#run-a-fortran-app-as-a-service)
+
+1.  [Go](#run-a-go-app-as-a-service)
+2.  [Rust](#run-a-rust-app-as-a-service)
+3.  [C / C++](#run-a-c--c-compiled-app-as-a-service)
+4.  [Zig](#run-a-zig-app-as-a-service)
+5.  [Pascal / Delphi](#run-a-pascal--delphi-app-as-a-service)
+6.  [Fortran](#run-a-fortran-app-as-a-service)
 
 ### [托管运行时](#managed-runtimes-1)
-1. [.NET](#run-a-net-app-as-a-service)
-1. [Java](#run-a-java-jar-as-a-service)
-1. [Elixir](#run-an-elixir-script-as-a-service)
-1. [Erlang](#run-an-erlang-script-as-a-service)
+
+1.  [.NET](#run-a-net-app-as-a-service)
+2.  [Java](#run-a-java-jar-as-a-service)
+3.  [Elixir](#run-an-elixir-script-as-a-service)
+4.  [Erlang](#run-an-erlang-script-as-a-service)
 
 ### [脚本与自动化](#scripting--automation-1)
-1. [PowerShell](#run-a-powershell-script-as-a-service)
-1. [Batch](#run-a-batch-file-as-a-service)
-1. [Python](#run-a-python-script-as-a-service)
-1. [PHP](#run-a-php-app-as-a-service)
-1. [Laravel Queue Worker](#run-a-laravel-queue-worker-as-a-service)
-1. [Ruby](#run-a-ruby-app-as-a-service)
-1. [VBScript](#run-a-vbscript-as-a-service)
-1. [AutoHotkey](#run-an-autohotkey-script-as-a-service)
-1. [WSL Bash](#run-a-wsl-bash-script-as-a-service)
+
+1.  [PowerShell](#run-a-powershell-script-as-a-service)
+2.  [Batch](#run-a-batch-file-as-a-service)
+3.  [Python](#run-a-python-script-as-a-service)
+4.  [PHP](#run-a-php-app-as-a-service)
+5.  [Laravel Queue Worker](#run-a-laravel-queue-worker-as-a-service)
+6.  [Ruby](#run-a-ruby-app-as-a-service)
+7.  [VBScript](#run-a-vbscript-as-a-service)
+8.  [AutoHotkey](#run-an-autohotkey-script-as-a-service)
+9.  [WSL Bash](#run-a-wsl-bash-script-as-a-service)
 
 ### [数据科学与分析](#data-science--analytics-1)
-1. [Julia](#run-a-julia-script-as-a-service)
-1. [R](#run-an-r-script-as-a-service)
+
+1.  [Julia](#run-a-julia-script-as-a-service)
+2.  [R](#run-an-r-script-as-a-service)
 
 ### [其他语言与工具](#other-languages--tools-1)
-1. [Haskell](#run-a-haskell-app-as-a-service)
-1. [Dart](#run-a-dart-server-or-script-as-a-service)
-1. [Lua](#run-a-lua-script-as-a-service)
-1. [Perl](#run-a-perl-script-as-a-service)
-1. [OCaml](#run-an-ocaml-script-or-app-as-a-service)
-1. [Kopia](#run-kopia-as-a-service)
+
+1.  [Haskell](#run-a-haskell-app-as-a-service)
+2.  [Dart](#run-a-dart-server-or-script-as-a-service)
+3.  [Lua](#run-a-lua-script-as-a-service)
+4.  [Perl](#run-a-perl-script-as-a-service)
+5.  [OCaml](#run-an-ocaml-script-or-app-as-a-service)
+6.  [Kopia](#run-kopia-as-a-service)
 
 ## Introduction
 
@@ -112,10 +121,10 @@ Servy 通过向 Windows Service Control Manager（SCM）注册，将你的应用
 
 关键特性：
 
-* 你的应用像所有 Windows 服务一样运行在 **Session 0**。
-* 标准输入/输出**不可交互**。
-* 环境变量、工作目录与参数在安装时显式定义。
-* 服务生命周期（启动、停止、重启）完全由 SCM 管理。
+*   你的应用像所有 Windows 服务一样运行在 **Session 0**。
+*   标准输入/输出**不可交互**。
+*   环境变量、工作目录与参数在安装时显式定义。
+*   服务生命周期（启动、停止、重启）完全由 SCM 管理。
 
 若应用无法无人值守运行、需要桌面会话，或期望用户交互，则不适合作为 Windows 服务运行。
 
@@ -124,17 +133,18 @@ Servy 通过向 Windows Service Control Manager（SCM）注册，将你的应用
 默认情况下，服务安装后以 **LocalSystem** 账户运行。
 
 请注意：
-* 网络访问可能与你的用户账户不同
-* 映射驱动器不可用
-* 环境变量必须是系统范围的
+
+*   网络访问可能与你的用户账户不同
+*   映射驱动器不可用
+*   环境变量必须是系统范围的
 
 若应用需要访问网络共享、数据库或受限文件夹，应配置**专用服务账户**，而不是在默认的 **LocalSystem** 下运行。
 
 安装服务时使用 `--user` 选项，并通过 `SERVY_PASSWORD` 环境变量提供密码（见下方示例），并确保该账户对以下位置具有 **Modify** 权限：
 
-* `%ProgramData%\Servy`
-* 应用的启动目录
-* 应用依赖的任何其他文件、文件夹或网络资源
+*   `%ProgramData%\Servy`
+*   应用的启动目录
+*   应用依赖的任何其他文件、文件夹或网络资源
 
 并且已对 `%ProgramData%\Servy` 运行强制加固脚本。参见 [Executable Permission Hardening](./Security#executable-permission-hardening-mandatory)。
 
@@ -157,7 +167,7 @@ servy-cli install `
 Remove-Item Env:SERVY_PASSWORD
 ```
 
-> [!IMPORTANT]
+> \[!IMPORTANT]
 > **安全：** 避免在命令行使用 `--password`——它会出现在操作系统进程列表与 shell 历史中。详见 [Security](./Security#6-sensitive-command-line-arguments--service-account-credentials) 页面。
 
 有关服务账户、信任边界与安全注意事项的更多信息，请参阅 [Security Model](./Security) 文档。
@@ -182,16 +192,17 @@ servy-cli stop --name="MyService"
 
 或打开 **Servy Manager** 以：
 
-* 启动 / 停止服务
-* 查看日志
-* 调整重启与失败策略
-* 查看 CPU / 内存实时性能图表
-* 预览服务 `stdout`/`stderr`
-* 预览服务依赖
+*   启动 / 停止服务
+*   查看日志
+*   调整重启与失败策略
+*   查看 CPU / 内存实时性能图表
+*   预览服务 `stdout`/`stderr`
+*   预览服务依赖
 
 ## JavaScript & TypeScript Runtimes
 
 ### Run a Node.js / Next.js / Express App as a Service
+
 ```powershell
 servy-cli install `
   --name="MyNodeApp" `
@@ -203,6 +214,7 @@ servy-cli install `
 ```
 
 将 npm 脚本（`npm start`）作为服务运行：
+
 ```powershell
 servy-cli install `
   --name="MyNodeApp" `
@@ -214,6 +226,7 @@ servy-cli install `
 ```
 
 将 Next.js 生产应用作为服务运行：
+
 ```powershell
 servy-cli install `
   --name="MyNextApp" `
@@ -223,10 +236,13 @@ servy-cli install `
   --startupDir="C:\apps\myapp" `
   --startupType="Automatic"
 ```
+
 这将运行：
+
 ```text
 npm start -> next start
 ```
+
 这是在生产环境中运行 Next.js 的正确方式。
 
 ### Run a Deno App as a Service
@@ -243,8 +259,8 @@ servy-cli install `
 
 **说明：**
 
-* `--allow-net` 标志仅为示例；按需添加其他权限（`--allow-read`、`--allow-write` 等）。
-* 适用于脚本与 Deno HTTP 服务器。
+*   `--allow-net` 标志仅为示例；按需添加其他权限（`--allow-read`、`--allow-write` 等）。
+*   适用于脚本与 Deno HTTP 服务器。
 
 ### Run a Bun App as a Service
 
@@ -260,8 +276,8 @@ servy-cli install `
 
 **说明：**
 
-* Bun 会自动检测文件是脚本还是服务器。
-* 如需可在 `--params` 中传递 `--port 3000` 等参数。
+*   Bun 会自动检测文件是脚本还是服务器。
+*   如需可在 `--params` 中传递 `--port 3000` 等参数。
 
 ## Containers & Infrastructure
 
@@ -279,8 +295,8 @@ servy-cli install `
 
 **说明：**
 
-* `--rm` 确保容器停止时被清理。
-* 按需调整 `-p` 与 `myimage:latest`。
+*   `--rm` 确保容器停止时被清理。
+*   按需调整 `-p` 与 `myimage:latest`。
 
 ### Run a Docker Compose Stack as a Service
 
@@ -298,8 +314,8 @@ servy-cli install `
 
 **说明：**
 
-* 这将整个 `docker-compose.yml` 堆栈作为后台服务运行。
-* 不要添加 `--detach`：它会使 `docker-compose` 在启动容器后立即退出，服务会马上停止（参见下方 *Service starts then stops immediately*），且停止服务时也不会再关闭堆栈。前台模式下服务状态跟踪堆栈，停止服务会干净地关闭容器。
+*   这将整个 `docker-compose.yml` 堆栈作为后台服务运行。
+*   不要添加 `--detach`：它会使 `docker-compose` 在启动容器后立即退出，服务会马上停止（参见下方 *Service starts then stops immediately*），且停止服务时也不会再关闭堆栈。前台模式下服务状态跟踪堆栈，停止服务会干净地关闭容器。
 
 ### Run an Nginx Web Server as a Service
 
@@ -328,6 +344,7 @@ servy-cli install `
 ```
 
 其中 `start-nginx.cmd` 如下：
+
 ```cmd
 @echo off
 chcp 65001 >nul
@@ -349,7 +366,7 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-> [!NOTE]
+> \[!NOTE]
 > Redis for Windows 未获 Redis Labs 官方支持。生产环境建议在 Docker 或 WSL 中运行 Redis。
 
 ### Run a PocketBase Instance as a Service
@@ -429,6 +446,7 @@ servy-cli install `
 ```
 
 ### Run a Zig App as a Service
+
 ```powershell
 servy-cli install `
   --name="MyZigService" `
@@ -439,6 +457,7 @@ servy-cli install `
 ```
 
 ### Run a Pascal / Delphi App as a Service
+
 ```powershell
 servy-cli install `
   --name="MyPascalService" `
@@ -449,6 +468,7 @@ servy-cli install `
 ```
 
 ### Run a Fortran App as a Service
+
 ```powershell
 servy-cli install `
   --name="MyFortranService" `
@@ -484,6 +504,7 @@ servy-cli install `
 ```
 
 ### Run a Java JAR as a Service
+
 ```powershell
 servy-cli install `
   --name="MyJavaService" `
@@ -507,6 +528,7 @@ servy-cli install `
   --startupDir="C:\apps\elixir" `
   --startupType="Automatic"
 ```
+
 对于 Elixir，可将 `--params` 指向任意 `.exs` 脚本或 mix 任务。
 
 ### Run an Erlang Script as a Service
@@ -520,6 +542,7 @@ servy-cli install `
   --startupDir="C:\apps\erlang" `
   --startupType="Automatic"
 ```
+
 对于 Erlang，`-s` 参数启动所需的模块与函数。请按你的 OTP 应用调整。
 
 ## Scripting & Automation
@@ -549,6 +572,7 @@ servy-cli install `
 ```
 
 ### Run a Python Script as a Service
+
 ```powershell
 servy-cli install `
   --name="MyPythonJob" `
@@ -565,9 +589,9 @@ servy-cli install `
 
 设置 `--enableConsoleUI` 选项会指示 Servy：
 
-* 在 Session 0 内为被包装进程**分配真实的控制台缓冲区**。
-* **提供有效的终端句柄**，满足应用对控制台环境的要求。
-* **确保稳定性**，避免脚本在尝试访问控制台时因 `Illegal operation on a terminal` 或 `No such file or directory` 错误而立即退出。
+*   在 Session 0 内为被包装进程**分配真实的控制台缓冲区**。
+*   **提供有效的终端句柄**，满足应用对控制台环境的要求。
+*   **确保稳定性**，避免脚本在尝试访问控制台时因 `Illegal operation on a terminal` 或 `No such file or directory` 错误而立即退出。
 
 ### Run a PHP App as a Service
 
@@ -635,7 +659,7 @@ servy-cli install `
 
 将 AutoHotkey（AHK）作为服务运行，可让脚本在用户登录前执行。
 
-> [!WARNING]
+> \[!WARNING]
 > **桌面交互：** Windows 服务运行在 Session 0。这意味着需要 GUI 交互、鼠标移动或向活动窗口发送按键的脚本无法正确工作。服务模式适用于后台文件监控或仅逻辑脚本。
 
 ```powershell
@@ -672,7 +696,7 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-> [!WARNING]
+> \[!WARNING]
 > **按用户注册的发行版：** WSL 发行版按用户账户注册。在默认的 **LocalSystem** 账户下，`wsl.exe` 找不到发行版，服务会立即退出（`WSL_E_DISTRO_NOT_FOUND`）。请使用拥有该发行版的账户通过 `--user` 安装服务（参见 *Service Account & Permissions*），并注意 WSL VM 生命周期随后会遵循该用户的会话策略。
 
 ## Data Science & Analytics
@@ -692,6 +716,7 @@ servy-cli install `
 ```
 
 ### Run an R Script as a Service
+
 ```powershell
 servy-cli install `
   --name="MyRService" `
@@ -705,6 +730,7 @@ servy-cli install `
 ## Other Languages & Tools
 
 ### Run a Haskell App as a Service
+
 ```powershell
 servy-cli install `
   --name="MyHaskellService" `
@@ -729,6 +755,7 @@ servy-cli install `
 ```
 
 ### Run a Lua Script as a Service
+
 ```powershell
 servy-cli install `
   --name="MyLuaService" `
@@ -752,6 +779,7 @@ servy-cli install `
 ```
 
 ### Run an OCaml Script or App as a Service
+
 ```powershell
 servy-cli install `
   --name="MyOCamlService" `
@@ -763,6 +791,7 @@ servy-cli install `
 ```
 
 若已将 OCaml 代码编译为原生可执行文件（例如 `worker.exe`），可跳过 `ocaml.exe`，直接将 `--path` 设为该可执行文件：
+
 ```powershell
 servy-cli install `
   --name="MyOCamlService" `
@@ -775,6 +804,7 @@ servy-cli install `
 这样即可使用 Servy 将脚本或已编译的 OCaml 应用作为 Windows 服务运行。
 
 ### Run Kopia as a Service
+
 将 Kopia 设为 Windows 服务是明智之举。它确保备份在后台运行而无需用户登录，使用 Servy 可使过程直截了当。
 
 为避免备份服务器凭据暴露在命令行历史、日志或进程枚举工具中，请使用 `SERVY_PROCESS_PARAMETERS` 环境变量安全传递启动参数（自 Servy v8.5 起）：
@@ -799,12 +829,12 @@ servy-cli install `
 Remove-Item Env:SERVY_PROCESS_PARAMETERS
 ```
 
-> [!WARNING]
+> \[!WARNING]
 > **生产安全警告：** 通过原始 CLI 参数（`--params`）直接传递敏感字段，可能将密码暴露给任何系统监控工具或有进程列表权限的用户。部署真实生产密码时，务必使用上方所示的 `SERVY_PROCESS_PARAMETERS` 传递模式。更多详情请参阅 [Security Guidance](./Security#6-sensitive-command-line-arguments--service-account-credentials)。
 
-* `server start`：使 Kopia 作为本地服务器在后台运行。
-* `--insecure`：由于其仅监听 127.0.0.1（localhost），对本地设置通常可以接受，但如有需要可配置 TLS。
-* `--address`：定义 Kopia UI/API 所在的端口。
+*   `server start`：使 Kopia 作为本地服务器在后台运行。
+*   `--insecure`：由于其仅监听 127.0.0.1（localhost），对本地设置通常可以接受，但如有需要可配置 TLS。
+*   `--address`：定义 Kopia UI/API 所在的端口。
 
 按需调整 Kopia 命令参数。参见[官方文档](https://kopia.io/docs/reference/command-line/common/server-start/)。
 
@@ -813,22 +843,25 @@ Kopia 作为服务（服务器模式）运行后，通过 Web UI（最简单）�
 ## Common Problems & Fixes
 
 ### Service starts then stops immediately
-* 可执行文件立即退出
-* `--params` 中缺少参数
-* 工作目录不正确
+
+*   可执行文件立即退出
+*   `--params` 中缺少参数
+*   工作目录不正确
 
 **修复：** 在终端中手动运行相同命令。
 
 ### Works in terminal but not as a service
-* 应用依赖用户特定的环境变量
-* 使用了映射的网络驱动器
-* NTFS 权限不足
+
+*   应用依赖用户特定的环境变量
+*   使用了映射的网络驱动器
+*   NTFS 权限不足
 
 **修复：** 使用专用服务账户与系统范围的环境变量。
 
 ### No logs are produced
-* 应用向相对路径写日志
-* 启动目录不正确
+
+*   应用向相对路径写日志
+*   启动目录不正确
 
 **修复：** 显式设置 `--startupDir` 并验证日志路径。
 
@@ -838,13 +871,14 @@ Kopia 作为服务（服务器模式）运行后，通过 Web UI（最简单）�
 
 若不能，Servy 不会掩盖问题。它会通过日志与退出码清楚地暴露问题。
 
-* **环境变量：** 若应用依赖特定环境变量（如 `JAVA_HOME`），请确保将其设为系统变量，因为服务默认在 SYSTEM 账户下运行。
-* **日志：** 使用 Servy Manager 配置日志轮转，并捕获 `stdout`/`stderr` 以调试后台服务。
-* **权限：** 确保服务账户对应用的启动目录与 `%ProgramData%\Servy` 具有 NTFS **Modify** 权限，并且已对 `%ProgramData%\Servy` 运行强制加固脚本。参见 [Executable Permission Hardening](./Security#executable-permission-hardening-mandatory)。
+*   **环境变量：** 若应用依赖特定环境变量（如 `JAVA_HOME`），请确保将其设为系统变量，因为服务默认在 SYSTEM 账户下运行。
+*   **日志：** 使用 Servy Manager 配置日志轮转，并捕获 `stdout`/`stderr` 以调试后台服务。
+*   **权限：** 确保服务账户对应用的启动目录与 `%ProgramData%\Servy` 具有 NTFS **Modify** 权限，并且已对 `%ProgramData%\Servy` 运行强制加固脚本。参见 [Executable Permission Hardening](./Security#executable-permission-hardening-mandatory)。
 
 ## See Also
-* [Installation Guide](./Installation-Guide)
-* [Overview](./Overview)
-* [Servy CLI](./Servy-CLI)
-* [Servy PowerShell Module](./Servy-PowerShell-Module)
-* [Servy Automation & CI/CD](./Servy-Automation-&-CI-CD)
+
+*   [Installation Guide](./Installation-Guide)
+*   [Overview](./Overview)
+*   [Servy CLI](./Servy-CLI)
+*   [Servy PowerShell Module](./Servy-PowerShell-Module)
+*   [Servy Automation & CI/CD](./Servy-Automation-&-CI-CD)

@@ -1,13 +1,13 @@
 ## 目录
 
-1. [简介](#简介)
-1. [环境变量展开](#环境变量展开)
-1. [图形界面](#图形界面)
-1. [CLI 选项：`--envVars`](#cli-选项---envvars)
-1. [CLI 示例](#cli-示例)
-1. [PowerShell 选项：`-EnvVars`](#powershell-选项--envvars)
-1. [PowerShell 示例](#powershell-示例)
-1. [提示](#提示)
+1.  [简介](#简介)
+2.  [环境变量展开](#环境变量展开)
+3.  [图形界面](#图形界面)
+4.  [CLI 选项：`--envVars`](#cli-选项---envvars)
+5.  [CLI 示例](#cli-示例)
+6.  [PowerShell 选项：`-EnvVars`](#powershell-选项--envvars)
+7.  [PowerShell 示例](#powershell-示例)
+8.  [提示](#提示)
 
 ## 简介
 
@@ -15,23 +15,23 @@ Servy 允许为服务进程定义**环境变量**，从而对运行时上下文�
 
 **环境变量展开**在 Servy 配置的多个区域受支持：
 
-- 服务**二进制路径**（`--path` / `-Path`）
-- **启动目录**（`--startupDir` / `-StartupDir`）
-- **进程参数**（`--params` / `-Params`）
-- **环境变量**（`--envVars` / `-EnvVars`）
+*   服务**二进制路径**（`--path` / `-Path`）
+*   **启动目录**（`--startupDir` / `-StartupDir`）
+*   **进程参数**（`--params` / `-Params`）
+*   **环境变量**（`--envVars` / `-EnvVars`）
 
 这使得可以在配置中动态引用现有系统变量、用户定义变量或路径。
 
-> [!NOTE]
+> \[!NOTE]
 > 除 `Pre-Launch` 钩子外，所有钩子继承**主服务**的 `EnvironmentVariables`。没有单独的 `Post-Launch / Pre-Stop / Post-Stop / Failure-Program EnvironmentVariables` 设置——仅 `Pre-Launch` 支持按钩子覆盖。
 
 ## 环境变量展开
 
 Servy 使用可让变量相互引用的展开引擎。解析顺序如下：
 
-1. **系统环境：** 首先加载当前所有系统与进程环境变量。
-2. **自定义覆盖：** 接着添加在**环境变量**字段（或 `--envVars`）中定义的变量。若自定义变量与系统变量同名，**自定义值优先**。
-3. **交叉引用展开：** 最后扫描所有变量中的 `%VAR%` 占位符。这些占位符使用最终合并后的变量集解析。
+1.  **系统环境：** 首先加载当前所有系统与进程环境变量。
+2.  **自定义覆盖：** 接着添加在**环境变量**字段（或 `--envVars`）中定义的变量。若自定义变量与系统变量同名，**自定义值优先**。
+3.  **交叉引用展开：** 最后扫描所有变量中的 `%VAR%` 占位符。这些占位符使用最终合并后的变量集解析。
 
 ### 受保护变量
 
@@ -61,29 +61,31 @@ Security: Blocked an attempt to override protected variable 'PATH'. Custom value
 
 若需为服务进程扩展 `PATH`，请修改*系统* `PATH`，或使用自定义变量名并在应用程序配置中引用。
 
-> [!NOTE]
+> \[!NOTE]
 > 对于 Python 可执行文件，当 `PYTHONLEGACYWINDOWSSTDIO`、`PYTHONIOENCODING`、`PYTHONUTF8` 与 `PYTHONUNBUFFERED` 尚未定义时，Servy 会设置它们；参见 `ApplyLanguageFixes`。
 
 ### 展开逻辑示例
+
 若系统有 `TEMP=C:\Windows\Temp`，且你定义：
 
-- `MY_ROOT=C:\ServyApp`
-- `MY_LOGS=%MY_ROOT%\logs`
-- `APP_TEMP=%TEMP%`
+*   `MY_ROOT=C:\ServyApp`
+*   `MY_LOGS=%MY_ROOT%\logs`
+*   `APP_TEMP=%TEMP%`
 
 进程最终看到的环境将是：
 
-- `MY_ROOT`：`C:\ServyApp`
-- `MY_LOGS`：`C:\ServyApp\logs`
-- `APP_TEMP`：`C:\Windows\Temp`
+*   `MY_ROOT`：`C:\ServyApp`
+*   `MY_LOGS`：`C:\ServyApp\logs`
+*   `APP_TEMP`：`C:\Windows\Temp`
 
-> [!NOTE]
+> \[!NOTE]
 > **变量顺序与循环引用：**
 > 变量使用多遍不动点算法解析，因此**定义顺序无关紧要**——即使 `MY_ROOT` 在列表中稍后定义，`MY_LOGS=%MY_ROOT%\logs` 也能正确解析。展开引擎最多运行 5 遍；更深的链会留下未解析的 `%VAR%` 占位符，Servy 会记录警告（"Environment variable expansion reached maximum pass limit"）。
 >
 > **避免循环引用：**
-> - **自引用**（`A=%A%`）：展开引擎一旦遇到包含自身 `%NAME%` 标记的值即捕获。记录为 `Direct cycle detected for variable 'A'; leaving literal placeholder.`，占位符保持字面量（除非操作系统已为 `A` 导出值，此时会代入继承值以模拟 Windows `PATH` 追加语义）。
-> - **多变量循环**（`A=%B%`、`B=%A%`，或更长链如 `A=%B%`、`B=%C%`、`C=%A%`）：没有专门检测。不动点循环允许最多 5 遍（`AppConfig.MaxEnvVarExpansionPasses`）；若达到限制时值仍在变化，循环退出，Servy 记录 `Environment variable expansion reached maximum pass limit. Indirect circular reference detected (e.g., A=%B%, B=%A%).`。双变量循环通常在循环内退化为自引用，因此也会在后续遍次中显示为 `Direct cycle detected`。
+>
+> *   **自引用**（`A=%A%`）：展开引擎一旦遇到包含自身 `%NAME%` 标记的值即捕获。记录为 `Direct cycle detected for variable 'A'; leaving literal placeholder.`，占位符保持字面量（除非操作系统已为 `A` 导出值，此时会代入继承值以模拟 Windows `PATH` 追加语义）。
+> *   **多变量循环**（`A=%B%`、`B=%A%`，或更长链如 `A=%B%`、`B=%C%`、`C=%A%`）：没有专门检测。不动点循环允许最多 5 遍（`AppConfig.MaxEnvVarExpansionPasses`）；若达到限制时值仍在变化，循环退出，Servy 记录 `Environment variable expansion reached maximum pass limit. Indirect circular reference detected (e.g., A=%B%, B=%A%).`。双变量循环通常在循环内退化为自引用，因此也会在后续遍次中显示为 `Direct cycle detected`。
 
 ## 图形界面
 
@@ -94,16 +96,17 @@ Servy 的高级选项卡可为服务进程设置环境变量：
 ## CLI 选项：`--envVars`
 
 `--envVars` 命令行选项可为服务进程指定环境变量。
-- **语法：** `--envVars="VAR1=value1; VAR2=value2"`
-- 多个变量用**分号（;）**分隔 - 特殊字符可转义：
-  - `\=` 转义 `=`
-  - `\"` 转义 `"`
-  - `\;` 转义 `;`
-  - `\\` 转义 `\`
-  - `%%` 转义 `%`（折叠为单个 `%`，与 `cmd.exe` 行为一致）（自 v8.5+ 起）
-- 支持环境变量展开。示例：
-  `--envVars="VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin; CHANCE=100%%"`
-- 适用于在不更改系统级环境变量的情况下设置运行时上下文。
+
+*   **语法：** `--envVars="VAR1=value1; VAR2=value2"`
+*   多个变量用\*\*分号（;）\*\*分隔 - 特殊字符可转义：
+    *   `\=` 转义 `=`
+    *   `\"` 转义 `"`
+    *   `\;` 转义 `;`
+    *   `\\` 转义 `\`
+    *   `%%` 转义 `%`（折叠为单个 `%`，与 `cmd.exe` 行为一致）（自 v8.5+ 起）
+*   支持环境变量展开。示例：
+    `--envVars="VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin; CHANCE=100%%"`
+*   适用于在不更改系统级环境变量的情况下设置运行时上下文。
 
 ## CLI 示例
 
@@ -122,10 +125,10 @@ servy-cli install `
 
 `-EnvVars` 参数可在通过 PowerShell 安装服务时定义环境变量。
 
-- **类型：** `string`（分号分隔的列表，可选）
-- 转义规则与 CLI 相同。
-- 多个变量用**分号（;）**分隔
-- 变量**仅应用于服务进程**，而非系统范围。
+*   **类型：** `string`（分号分隔的列表，可选）
+*   转义规则与 CLI 相同。
+*   多个变量用\*\*分号（;）\*\*分隔
+*   变量**仅应用于服务进程**，而非系统范围。
 
 ## PowerShell 示例
 
@@ -148,10 +151,11 @@ Install-ServyService @installParams
 
 ## 提示
 
-- **大小写不敏感：** 环境变量名不区分大小写。定义 `node_env` 会正确覆盖现有的 `NODE_ENV`。
-- **展开顺序：** 可同时引用现有系统变量（如 `%ProgramData%`）以及同一列表中定义的其他自定义变量。
-- **安全的百分号转义：** 要安全地向环境传入字面百分号字符并防止其被当作展开块处理，请使用双百分号（`%%`）。例如，定义 `ALERT_MSG=Battery at 100%%` 会在服务进程内正确展开为 `Battery at 100%`。
-- **验证：** 若不确定变量是否正确应用，可运行以下命令将环境转储到文件以排查（PowerShell 管理员）：
+*   **大小写不敏感：** 环境变量名不区分大小写。定义 `node_env` 会正确覆盖现有的 `NODE_ENV`。
+*   **展开顺序：** 可同时引用现有系统变量（如 `%ProgramData%`）以及同一列表中定义的其他自定义变量。
+*   **安全的百分号转义：** 要安全地向环境传入字面百分号字符并防止其被当作展开块处理，请使用双百分号（`%%`）。例如，定义 `ALERT_MSG=Battery at 100%%` 会在服务进程内正确展开为 `Battery at 100%`。
+*   **验证：** 若不确定变量是否正确应用，可运行以下命令将环境转储到文件以排查（PowerShell 管理员）：
+
 ```powershell
 servy-cli install --name="EnvTest" --startupType="Manual" --path="C:\Windows\System32\cmd.exe" --params="/c set > C:\servy_env.txt && timeout /t 3600 /nobreak > nul" --envVars="MY_ROOT=C:\ServyApp; MY_LOGS=%MY_ROOT%\logs"
 servy-cli restart --name="EnvTest"

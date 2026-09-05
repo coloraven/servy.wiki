@@ -1,20 +1,21 @@
 ## 目录
 
-1. [简介](#introduction)
-1. [导出](#export)
-   1. [GUI](#gui)
-   1. [CLI](#cli)
-   1. [PowerShell](#powershell)
-1. [导入](#import)
-   1. [安全说明](#security-note)
-   1. [格式](#format)
-   1. [XML 示例](#xml-sample)
-   1. [JSON 示例](#json-sample)
-   1. [GUI](#gui-1)
-   1. [CLI](#cli-1)
-   1. [PowerShell](#powershell-1)
+1.  [简介](#introduction)
+2.  [导出](#export)
+    1.  [GUI](#gui)
+    2.  [CLI](#cli)
+    3.  [PowerShell](#powershell)
+3.  [导入](#import)
+    1.  [安全说明](#security-note)
+    2.  [格式](#format)
+    3.  [XML 示例](#xml-sample)
+    4.  [JSON 示例](#json-sample)
+    5.  [GUI](#gui-1)
+    6.  [CLI](#cli-1)
+    7.  [PowerShell](#powershell-1)
 
 ## Introduction
+
 Servy 支持通过 GUI、CLI 和 PowerShell 模块导出与导入服务配置。
 
 所有通过 Servy 创建的服务（无论通过 GUI、CLI 还是 PowerShell）都存储在专用的 SQLite 数据库中。
@@ -24,13 +25,14 @@ GUI 可以导出已注册和未注册的服务。
 CLI 和 PowerShell 模块只能导出已在 Servy 数据库中注册的服务。
 
 数据库位于：
+
 ```text
 %ProgramData%\Servy\db\Servy.db
 ```
 
 密码使用 AES 安全加密，密钥通过 Windows DPAPI 保护。更多详情请参阅 [安全](./Security) 页面。
 
-> [!IMPORTANT]
+> \[!IMPORTANT]
 > 导出中不包含密码，但其他敏感字段（如 Parameters 和 EnvironmentVariables）仍可能存在。请始终安全地处理导出文件。不要公开分享、提交到源代码控制，或放在未受保护的位置。考虑加密这些文件或限制访问，以确保其保密性。
 
 ## Export
@@ -38,60 +40,65 @@ CLI 和 PowerShell 模块只能导出已在 Servy 数据库中注册的服务。
 Password 和 UserAccount 字段不会导出；出于安全原因，请在导入后重新输入。
 
 ### GUI
-* 打开 Servy
-* 填写服务配置
-* 点击左上角的 **Export** 菜单
-* 选择导出格式（XML 或 JSON）
-* 指定导出文件路径并确认
+
+*   打开 Servy
+*   填写服务配置
+*   点击左上角的 **Export** 菜单
+*   选择导出格式（XML 或 JSON）
+*   指定导出文件路径并确认
 
 ### CLI
-* 运行以下命令以 XML 格式导出：
-  ```cmd
-  servy-cli export --name="MyRegisteredService" --config="xml" --path="C:\MyRegisteredService.xml"
-  ```
-* 运行以下命令以 JSON 格式导出：
-  ```cmd
-  servy-cli export --name="MyRegisteredService" --config="json" --path="C:\MyRegisteredService.json"
-  ```
+
+*   运行以下命令以 XML 格式导出：
+    ```cmd
+    servy-cli export --name="MyRegisteredService" --config="xml" --path="C:\MyRegisteredService.xml"
+    ```
+*   运行以下命令以 JSON 格式导出：
+    ```cmd
+    servy-cli export --name="MyRegisteredService" --config="json" --path="C:\MyRegisteredService.json"
+    ```
 
 若在 Servy 数据库中找不到指定服务，CLI 将以退出码 1 终止。
 
 ### PowerShell
-* 导入 Servy PowerShell 模块：
-  ```powershell
-  Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
-  ```
 
-* 运行以下脚本以 XML 格式导出：
-  ```powershell
-  $exportParamsXml = @{
-      Name           = "MyRegisteredService"
-      ConfigFileType = "Xml"
-      Path           = "C:\MyRegisteredService.xml"
-  }
+*   导入 Servy PowerShell 模块：
+    ```powershell
+    Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
+    ```
 
-  Export-ServyServiceConfig @exportParamsXml
-  ```
-* 运行以下脚本以 JSON 格式导出：
-  ```powershell
-  $exportParamsJson = @{
-      Name           = "MyRegisteredService"
-      ConfigFileType = "Json"
-      Path           = "C:\MyRegisteredService.json"
-  }
+*   运行以下脚本以 XML 格式导出：
+    ```powershell
+    $exportParamsXml = @{
+        Name           = "MyRegisteredService"
+        ConfigFileType = "Xml"
+        Path           = "C:\MyRegisteredService.xml"
+    }
 
-  Export-ServyServiceConfig @exportParamsJson
-  ```
+    Export-ServyServiceConfig @exportParamsXml
+    ```
+
+*   运行以下脚本以 JSON 格式导出：
+    ```powershell
+    $exportParamsJson = @{
+        Name           = "MyRegisteredService"
+        ConfigFileType = "Json"
+        Path           = "C:\MyRegisteredService.json"
+    }
+
+    Export-ServyServiceConfig @exportParamsJson
+    ```
 
 若在 Servy 数据库中找不到指定服务，PowerShell cmdlet 将**抛出错误**。您可以使用 `try/catch` 处理失败，类似于 CLI 以退出码 1 退出。
 
 ## Import
-> [!NOTE]
+
+> \[!NOTE]
 > 若需要密码和用户，必须在导入后重新输入。
 
 ### Security Note
 
-> [!CAUTION]
+> \[!CAUTION]
 > **渗透防护：本地导入强制**
 >
 > 从通用命名约定（UNC）路径或通过重定向路径（例如符号链接、联接点或映射的网络驱动器）导入服务配置会带来严重安全风险，包括攻击者控制的配置注入、路径重定向利用以及权限提升。
@@ -101,6 +108,7 @@ Password 和 UserAccount 字段不会导出；出于安全原因，请在导入�
 > 有关这些攻击向量与防御验证管道的完整技术细节，请参阅安全页面上的 [渗透防护：本地导入强制](./Security#infiltration-guard-local-import-enforcement)。
 
 ### Format
+
 您可以按 XML 或 JSON 格式导入服务配置。
 
 仅 **Name** 和 **ExecutablePath** 字段为必填；其余均为可选。
@@ -165,7 +173,7 @@ Password 和 UserAccount 字段不会导出；出于安全原因，请在导入�
 | PostStopStartupDirectory | string? | 否 | 后停止可执行文件的可选启动目录。 |
 | PostStopParameters | string? | 否 | 后停止可执行文件的可选参数。 |
 
-> [!IMPORTANT]
+> \[!IMPORTANT]
 > `UserAccount`、`Password` 和 `RunAsLocalSystem` 永不导出。导入时，文件中的任何自定义标识都会被**丢弃**（服务重置为无密码的 **LocalSystem** 基线）并记录警告；请在导入后手动重新输入账户和密码。`Pid`、`PreviousStopTimeout`、`ActiveStdoutPath` 和 `ActiveStderrPath` 会被静默忽略，无法通过导入文件设置。
 
 #### StartupType
@@ -332,61 +340,65 @@ Password 和 UserAccount 字段不会导出；出于安全原因，请在导入�
 ```
 
 ### GUI
-* 打开 Servy
-* 点击左上角的 **Import** 菜单
-* 选择导入格式（XML 或 JSON）
-* 选择要导入的文件
+
+*   打开 Servy
+*   点击左上角的 **Import** 菜单
+*   选择导入格式（XML 或 JSON）
+*   选择要导入的文件
 
 若有效，配置会显示在 UI 中。若服务已安装，配置会持久化到数据库。
 
 若文件被拒绝，错误对话框会说明原因，且不会向数据库写入任何内容。
 
 ### CLI
-* 运行以下命令以 XML 格式导入：
-  ```cmd
-  servy-cli import --config="xml" --path="C:\MyRegisteredService.xml"
-  ```
-* 运行以下命令以 JSON 格式导入：
-  ```cmd
-  servy-cli import --config="json" --path="C:\MyRegisteredService.json"
-  ```
-* 运行以下命令导入 XML 并安装：
-  ```cmd
-  servy-cli import --config="xml" --path="C:\MyRegisteredService.xml" --install
-  ```
-* 运行以下命令导入 JSON 并安装：
-  ```cmd
-  servy-cli import --config="json" --path="C:\MyRegisteredService.json" --install
-  ```
+
+*   运行以下命令以 XML 格式导入：
+    ```cmd
+    servy-cli import --config="xml" --path="C:\MyRegisteredService.xml"
+    ```
+*   运行以下命令以 JSON 格式导入：
+    ```cmd
+    servy-cli import --config="json" --path="C:\MyRegisteredService.json"
+    ```
+*   运行以下命令导入 XML 并安装：
+    ```cmd
+    servy-cli import --config="xml" --path="C:\MyRegisteredService.xml" --install
+    ```
+*   运行以下命令导入 JSON 并安装：
+    ```cmd
+    servy-cli import --config="json" --path="C:\MyRegisteredService.json" --install
+    ```
 
 若有效，配置会保存到数据库；若提供了 `--install` 选项，则安装服务。
 
 若文件缺失、格式错误、被本地路径防护阻止，或包含无效字段，则不会创建服务，CLI 以退出码 1 终止。
 
 ### PowerShell
-* 导入 Servy PowerShell 模块：
-  ```powershell
-  Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
-  ```
-* 从 XML 导入服务配置：
-  ```powershell
-  Import-ServyServiceConfig -ConfigFileType Xml -Path "C:\MyRegisteredService.xml"
-  ```
 
-* 从 JSON 导入服务配置：
-  ```powershell
-  Import-ServyServiceConfig -ConfigFileType Json -Path "C:\MyRegisteredService.json"
-  ```
+*   导入 Servy PowerShell 模块：
+    ```powershell
+    Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
+    ```
 
-* 从 XML 导入服务配置并安装服务：
-  ```powershell
-  Import-ServyServiceConfig -ConfigFileType Xml -Path "C:\MyRegisteredService.xml" -Install
-  ```
+*   从 XML 导入服务配置：
+    ```powershell
+    Import-ServyServiceConfig -ConfigFileType Xml -Path "C:\MyRegisteredService.xml"
+    ```
 
-* 从 JSON 导入服务配置并安装服务：
-  ```powershell
-  Import-ServyServiceConfig -ConfigFileType Json -Path "C:\MyRegisteredService.json" -Install
-  ```
+*   从 JSON 导入服务配置：
+    ```powershell
+    Import-ServyServiceConfig -ConfigFileType Json -Path "C:\MyRegisteredService.json"
+    ```
+
+*   从 XML 导入服务配置并安装服务：
+    ```powershell
+    Import-ServyServiceConfig -ConfigFileType Xml -Path "C:\MyRegisteredService.xml" -Install
+    ```
+
+*   从 JSON 导入服务配置并安装服务：
+    ```powershell
+    Import-ServyServiceConfig -ConfigFileType Json -Path "C:\MyRegisteredService.json" -Install
+    ```
 
 若配置有效，会保存到 Servy 数据库；若提供了 `-Install` 开关，则安装服务。
 

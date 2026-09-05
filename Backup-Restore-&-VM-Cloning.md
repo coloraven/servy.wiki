@@ -1,19 +1,19 @@
 ## 目录
 
-1. [简介](#introduction)
-1. [备份与还原实用脚本](#backup--restore-utility-scripts)
-   * [Servy-Dump.ps1](#servy-dumpps1)
-   * [Servy-Restore.ps1](#servy-restoreps1)
-1. [安全警告与凭据处理](#security-warnings--credential-handling)
-   * [哪些内容无法在 dump/restore 周期中保留？](#what-does-not-survive-a-dumprestore-cycle)
-1. [虚拟机克隆与迁移（VMware / Hyper-V）](#virtual-machine-cloning--migration-vmware--hyper-v)
-   * [1. 克隆 VM 或从模板部署会破坏熵与加密吗？](#1-will-cloning-vms-or-deploying-from-templates-break-entropy-and-encryption)
-   * [2. 更改虚拟 CPU 或 RAM 配置会破坏加密吗？](#2-will-changing-virtual-cpu-or-ram-configurations-break-encryption)
-   * [3. 更改虚拟 NIC MAC 地址会破坏加密吗？](#3-will-changing-virtual-nic-mac-addresses-break-encryption)
-   * [4. 密钥存储与动态熵有何不同？](#4-how-does-key-storage-differ-from-dynamic-entropy)
-1. [推荐的 VMware / 黄金镜像部署工作流](#recommended-vmware--golden-image-deployment-workflow)
-   * [自动化步骤](#automation-steps)
-1. [另请参阅](#see-also)
+1.  [简介](#introduction)
+2.  [备份与还原实用脚本](#backup--restore-utility-scripts)
+    *   [Servy-Dump.ps1](#servy-dumpps1)
+    *   [Servy-Restore.ps1](#servy-restoreps1)
+3.  [安全警告与凭据处理](#security-warnings--credential-handling)
+    *   [哪些内容无法在 dump/restore 周期中保留？](#what-does-not-survive-a-dumprestore-cycle)
+4.  [虚拟机克隆与迁移（VMware / Hyper-V）](#virtual-machine-cloning--migration-vmware--hyper-v)
+    *   [1. 克隆 VM 或从模板部署会破坏熵与加密吗？](#1-will-cloning-vms-or-deploying-from-templates-break-entropy-and-encryption)
+    *   [2. 更改虚拟 CPU 或 RAM 配置会破坏加密吗？](#2-will-changing-virtual-cpu-or-ram-configurations-break-encryption)
+    *   [3. 更改虚拟 NIC MAC 地址会破坏加密吗？](#3-will-changing-virtual-nic-mac-addresses-break-encryption)
+    *   [4. 密钥存储与动态熵有何不同？](#4-how-does-key-storage-differ-from-dynamic-entropy)
+5.  [推荐的 VMware / 黄金镜像部署工作流](#recommended-vmware--golden-image-deployment-workflow)
+    *   [自动化步骤](#automation-steps)
+6.  [另请参阅](#see-also)
 
 ## Introduction
 
@@ -26,30 +26,29 @@ Servy 自动加密存储在其配置数据库中的敏感字段，包括进程�
 ## Backup & Restore Utility Scripts
 
 从 **v10.0+** 起，Servy 在 `%ProgramFiles%\Servy\`（或便携发行版根目录）中直接包含两个管理用 PowerShell 脚本，以简化环境迁移、备份例程和基于模板的预配。对于 v10.0 之前的版本，可直接从官方仓库下载脚本：
-* [`Servy-Dump.ps1`](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/Servy-Dump.ps1)（`main` 分支）
-* [`Servy-Restore.ps1`](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/Servy-Restore.ps1)（`main` 分支）
+
+*   [`Servy-Dump.ps1`](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/Servy-Dump.ps1)（`main` 分支）
+*   [`Servy-Restore.ps1`](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/Servy-Restore.ps1)（`main` 分支）
 
 对于 .NET Framework 4.8 构建，可直接从 `net48` 分支下载脚本：
 
-* [`Servy-Dump.ps1`](https://github.com/aelassas/servy/blob/net48/src/Servy.CLI/Servy-Dump.ps1)（`net48` 分支）
-* [`Servy-Restore.ps1`](https://github.com/aelassas/servy/blob/net48/src/Servy.CLI/Servy-Restore.ps1)（`net48` 分支）
+*   [`Servy-Dump.ps1`](https://github.com/aelassas/servy/blob/net48/src/Servy.CLI/Servy-Dump.ps1)（`net48` 分支）
+*   [`Servy-Restore.ps1`](https://github.com/aelassas/servy/blob/net48/src/Servy.CLI/Servy-Restore.ps1)（`net48` 分支）
 
-> [!IMPORTANT]
+> \[!IMPORTANT]
 > **系统要求与 OS 下限**
 >
 > 两个脚本都需要管理员权限（若未以管理员运行则返回 `exit code 1`）。
-> * **`main` 分支（.NET 10.0+ / 现代构建）：**
->   * **`Servy-Dump.ps1`**：需要 **Windows 10 / Windows Server 2016 或更高版本** 以及 **PowerShell 5.1+**。它使用 OS 原生的 `%SystemRoot%\System32\winsqlite3.dll` 并以原生 UTF-16 封送查询 `Servy.db`。
->   * **`Servy-Restore.ps1`**：需要 **Windows 10 / Windows Server 2016 或更高版本** 以及 **PowerShell 5.1+**。
 >
-> * **`net48` 分支（.NET Framework 4.8 / 旧版构建）：**
->   * **`Servy-Dump.ps1`**：支持 **Windows 7 SP1 / Windows Server 2008 R2 或更高版本** 以及 **PowerShell 2.0+**。使用多层数据库检查层（优先使用 Servy 安装目录中的 `System.Data.SQLite.dll` 或 `e_sqlite3.dll`，并动态回退到 `winsqlite3.dll` / `sqlite3.dll`）。
->   * **`Servy-Restore.ps1`**：支持 **Windows 7 SP1 / Windows Server 2008 R2 或更高版本** 以及 **PowerShell 2.0+**。当 `Expand-Archive` 或 `.NET ZipFile` 不可用时，使用原生 COM `Shell.Application` 解压作为回退。
->
-> * **跨版本还原兼容性：**
+> *   **`main` 分支（.NET 10.0+ / 现代构建）：**
+>     *   **`Servy-Dump.ps1`**：需要 **Windows 10 / Windows Server 2016 或更高版本** 以及 **PowerShell 5.1+**。它使用 OS 原生的 `%SystemRoot%\System32\winsqlite3.dll` 并以原生 UTF-16 封送查询 `Servy.db`。
+>     *   **`Servy-Restore.ps1`**：需要 **Windows 10 / Windows Server 2016 或更高版本** 以及 **PowerShell 5.1+**。
+> *   **`net48` 分支（.NET Framework 4.8 / 旧版构建）：**
+>     *   **`Servy-Dump.ps1`**：支持 **Windows 7 SP1 / Windows Server 2008 R2 或更高版本** 以及 **PowerShell 2.0+**。使用多层数据库检查层（优先使用 Servy 安装目录中的 `System.Data.SQLite.dll` 或 `e_sqlite3.dll`，并动态回退到 `winsqlite3.dll` / `sqlite3.dll`）。
+>     *   **`Servy-Restore.ps1`**：支持 **Windows 7 SP1 / Windows Server 2008 R2 或更高版本** 以及 **PowerShell 2.0+**。当 `Expand-Archive` 或 `.NET ZipFile` 不可用时，使用原生 COM `Shell.Application` 解压作为回退。
+> *   **跨版本还原兼容性：**
 >
 > `Servy-Restore.ps1` 没有直接的 SQLite 互操作依赖；它通过 `Import-ServyServiceConfig` 操作。在现代机器上生成的 dump 归档可使用 `net48` 分支版本的 `Servy-Restore.ps1` 直接还原到旧版 Windows 7 / Server 2008 R2 目标。
->
 
 ### Servy-Dump.ps1
 
@@ -57,10 +56,10 @@ Servy 自动加密存储在其配置数据库中的敏感字段，包括进程�
 
 #### 脚本功能
 
-* **原生与多层互操作：** 在 `main` 分支上，使用 Windows 原生的 `%SystemRoot%\System32\winsqlite3.dll` 查询 `Servy.db`，无需安装外部 DLL。在 `net48` 分支上，使用托管的 `System.Data.SQLite.dll` / `e_sqlite3.dll`，并动态回退到 `kernel32`。
-* **按服务错误隔离：** 个别导出失败不会删除已成功导出的文件或中止整个过程。若至少有一个服务导出成功，则生成 zip 归档并返回退出码 `7`。
-* **净化文件名与编码安全：** 自动净化包含非法文件系统字符的服务名称，并使用原生 UTF-16 封送安全处理 Unicode 服务名称（例如 `Café-Svc` 或 `服务`）。
-* **安全检查：** 需要提升的管理员权限，并在未获明确许可时阻止意外覆盖。
+*   **原生与多层互操作：** 在 `main` 分支上，使用 Windows 原生的 `%SystemRoot%\System32\winsqlite3.dll` 查询 `Servy.db`，无需安装外部 DLL。在 `net48` 分支上，使用托管的 `System.Data.SQLite.dll` / `e_sqlite3.dll`，并动态回退到 `kernel32`。
+*   **按服务错误隔离：** 个别导出失败不会删除已成功导出的文件或中止整个过程。若至少有一个服务导出成功，则生成 zip 归档并返回退出码 `7`。
+*   **净化文件名与编码安全：** 自动净化包含非法文件系统字符的服务名称，并使用原生 UTF-16 封送安全处理 Unicode 服务名称（例如 `Café-Svc` 或 `服务`）。
+*   **安全检查：** 需要提升的管理员权限，并在未获明确许可时阻止意外覆盖。
 
 #### 语法与用法
 
@@ -97,23 +96,25 @@ Servy 自动加密存储在其配置数据库中的敏感字段，包括进程�
 | `7` | dump 归档已成功创建，但有一个或多个服务导出或卸载失败。 |
 | `8` | 归档暂存不匹配。暂存的配置数量与导出数量不符；dump 已中止。 |
 
-> [!WARNING]
+> \[!WARNING]
 > 在自动化备份作业中，除检查退出码外，还应检查归档文件是否存在且非空。仅退出码 `0` 并不能保证已生成归档。
 
-> [!WARNING]
+> \[!WARNING]
 > **安全与文件权限通知**
 >
 > `Servy-Dump.ps1` 创建的 dump 归档（`.zip` dump 和 `.sha256` sidecar）包含未加密的明文服务配置。不会导出任何凭据（每次导出都省略 `UserAccount`、`Password` 和 `RunAsLocalSystem`），但执行参数、API 密钥、命令行参数、环境变量以及预/后钩子等敏感数据会以明文写入。
 >
 > 为防止凭据和配置暴露，`Servy-Dump.ps1` 自动对所有生成的输出文件强制严格的 Windows 访问控制列表（ACL）：
-> * 断开来自父目录的权限继承。
-> * 剥离所有宽泛组权限（`Users`、`Authenticated Users`、`Everyone`）以及自定义用户 ACE。
-> * 访问仅限于 **内置 Administrators**（`S-1-5-32-544`）和 **Local SYSTEM**（`S-1-5-18`）。
+>
+> *   断开来自父目录的权限继承。
+> *   剥离所有宽泛组权限（`Users`、`Authenticated Users`、`Everyone`）以及自定义用户 ACE。
+> *   访问仅限于 **内置 Administrators**（`S-1-5-32-544`）和 **Local SYSTEM**（`S-1-5-18`）。
 >
 > 若次要服务运行账户需要读取 dump 归档，管理员必须在 dump 完成后显式授予这些权限。
 
-> [!TIP]
+> \[!TIP]
 > `Servy-Dump.ps1` 在卸载服务前提示确认。要在自动化工作流中抑制提示，请使用 `-Confirm:$false`：
+>
 > ```powershell
 > .\Servy-Dump.ps1 -DestinationArchivePath "C:\Backups\Servy_Dump.zip" -Overwrite -Uninstall -Confirm:$false
 > ```
@@ -135,7 +136,7 @@ Servy 自动加密存储在其配置数据库中的敏感字段，包括进程�
 .\Servy-Restore.ps1 -DumpArchivePath "C:\Backups\Servy_Dump.zip" -Install -SkipIntegrityCheck
 ```
 
-> [!WARNING]
+> \[!WARNING]
 > **还原会覆盖现有服务**
 >
 > `Servy-Restore.ps1` 无条件导入归档中的每个配置。若目标机器上已存在同名服务，其存储的配置将被**替换**；若使用 `-Install` 选项，其 Windows SCM 注册也会被重写。
@@ -179,7 +180,7 @@ Servy 自动加密存储在其配置数据库中的敏感字段，包括进程�
 
 ## Security Warnings & Credential Handling
 
-> [!CAUTION]
+> \[!CAUTION]
 > **关键安全警告：未加密的配置**
 >
 > `Servy-Dump.ps1` 生成的 dump 归档包含**未加密的
@@ -198,7 +199,7 @@ Servy 自动加密存储在其配置数据库中的敏感字段，包括进程�
 > icacls "C:\Staging" /inheritance:r /grant:r "*S-1-5-32-544:(OI)(CI)F" "*S-1-5-18:(OI)(CI)F"
 > ```
 
-> [!IMPORTANT]
+> \[!IMPORTANT]
 > **还原时凭据重置为 LOCALSYSTEM**
 >
 > 出于安全原因，Servy 不导出 Windows 服务账户凭据（用户名和密码）。通过 `Servy-Restore.ps1`、`servy-cli` 或 Servy Manager 还原配置会自动将所有服务登录标识重置为 `LocalSystem`。
@@ -241,19 +242,19 @@ Servy 将其主 AES 密钥绑定到两个机器特定输入：Windows DPAPI
 LocalMachine 主密钥，以及从
 `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography\MachineGuid` 读取的注册表熵。
 
-* **Sysprep / 来宾自定义（`sysprep /generalize`、VMware Guest OS
-  Customization、Azure 和 AWS 镜像部署）：是，解密会中断。**
-  通用化会重新生成机器 SID 和 `MachineGuid`，并重置
-  DPAPI 机器密钥。克隆实例无法解密 `%ProgramData%\Servy\db\Servy.db` 中的 `Password`、
-  `Parameters`、`EnvironmentVariables` 或任何其他受保护字段。请遵循下方工作流。
+*   **Sysprep / 来宾自定义（`sysprep /generalize`、VMware Guest OS
+    Customization、Azure 和 AWS 镜像部署）：是，解密会中断。**
+    通用化会重新生成机器 SID 和 `MachineGuid`，并重置
+    DPAPI 机器密钥。克隆实例无法解密 `%ProgramData%\Servy\db\Servy.db` 中的 `Password`、
+    `Parameters`、`EnvironmentVariables` 或任何其他受保护字段。请遵循下方工作流。
 
-* **未经通用化的原始克隆（无自定义的 VMware “Clone”、
-  Hyper-V 导出/导入、还原的磁盘镜像）：否，解密继续
-  工作。** 注册表配置单元和 DPAPI 机器密钥都是复制磁盘上的文件，因此与源相同，现有保险库仍可读。无需清除或重新导入。
+*   **未经通用化的原始克隆（无自定义的 VMware “Clone”、
+    Hyper-V 导出/导入、还原的磁盘镜像）：否，解密继续
+    工作。** 注册表配置单元和 DPAPI 机器密钥都是复制磁盘上的文件，因此与源相同，现有保险库仍可读。无需清除或重新导入。
 
-* **源机器 / 模板主控** 在任一情况下都不受影响。
+*   **源机器 / 模板主控** 在任一情况下都不受影响。
 
-> [!WARNING]
+> \[!WARNING]
 > 原始克隆会保留源机器的密钥，这意味着每个克隆共享它们。若这在您的环境中不可接受，请通用化镜像并遵循下方工作流，使每个实例派生自己的密钥。
 
 ### 2. Will changing Virtual CPU or RAM configurations break encryption?
@@ -270,28 +271,29 @@ Servy 不会检查或将密钥材料绑定到网络适配器、IP 地址或 MAC 
 
 ### 4. How does key storage differ from dynamic entropy?
 
-* **密钥存储：** 加密密钥材料（`aes_key.dat`）存储在磁盘上的 `%ProgramData%\Servy\security\` 中。
-* **动态熵：** 额外的运行时熵直接从操作系统注册表（`MachineGuid`）派生。
+*   **密钥存储：** 加密密钥材料（`aes_key.dat`）存储在磁盘上的 `%ProgramData%\Servy\security\` 中。
+*   **动态熵：** 额外的运行时熵直接从操作系统注册表（`MachineGuid`）派生。
 
 若在初始密钥生成期间 `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography\MachineGuid` 缺失、不可读或受注册表权限限制，Servy 会回退为使用主机的 `Environment.MachineName` 作为动态熵源，并记录关键安全降级事件。主机名可预测且并非每个 OS 安装唯一；共享主机名的两个克隆会派生相同的熵。此外，若在此回退状态下随后重命名系统，熵计算会改变并破坏所有受保护字段的解密。
 
-> [!WARNING]
+> \[!WARNING]
 > **动态熵依赖与注册表敏感性**
 >
 > Servy 将其 DPAPI 主密钥（`%ProgramData%\Servy\security\aes_key.dat`）绑定到系统的 `MachineGuid`。若在活动安装上修改、删除、损坏 `MachineGuid`，或被注册表权限阻止，Servy 将无法解除对其密钥材料的保护；导致 Servy Manager、`servy-cli` 和后台服务立即解密失败并停止操作。
 > 若在现有安装上遇到解密失败：
-> * 在 `HKLM\SOFTWARE\Microsoft\Cryptography` 中还原原始 `MachineGuid` 字符串。
-> * 若权限限制阻止 Servy 读取 `MachineGuid`，请修复注册表访问控制列表（ACL）。
-> * 若在回退状态下运行，请还原主机名。
-> * 否则，若有有效的预先存在的 dump 归档，请清除陈旧保险库（`%ProgramData%\Servy\db` 和 `%ProgramData%\Servy\security`）并使用 `Servy-Restore.ps1` 还原配置。
+>
+> *   在 `HKLM\SOFTWARE\Microsoft\Cryptography` 中还原原始 `MachineGuid` 字符串。
+> *   若权限限制阻止 Servy 读取 `MachineGuid`，请修复注册表访问控制列表（ACL）。
+> *   若在回退状态下运行，请还原主机名。
+> *   否则，若有有效的预先存在的 dump 归档，请清除陈旧保险库（`%ProgramData%\Servy\db` 和 `%ProgramData%\Servy\security`）并使用 `Servy-Restore.ps1` 还原配置。
 
-> [!NOTE]
+> \[!NOTE]
 > 由 Servy 7.8 或更早版本写入的密钥材料不带熵。Servy 通过兼容路径读取它，记录 `SECURITY DEGRADATION WARNING`，并在首次成功读取时透明地以受熵保护的格式重新保存。在升级期间每个文件看到该警告一次是预期行为。
 
 当机器标识被改变时（例如在通用化克隆、Windows 重装或 OS 迁移上）：
 
-* **Windows DPAPI 主机密钥改变：** OS 重置其本地加密主密钥。
-* **注册表 `MachineGuid` 改变：** OS 自定义过程为安装生成新的唯一标识符。
+*   **Windows DPAPI 主机密钥改变：** OS 重置其本地加密主密钥。
+*   **注册表 `MachineGuid` 改变：** OS 自定义过程为安装生成新的唯一标识符。
 
 这两种改变都会使从原机器复制过来的 DPAPI 主密钥（`%ProgramData%\Servy\security\aes_key.dat`）的解密能力失效。
 
@@ -318,8 +320,8 @@ Servy 不会检查或将密钥材料绑定到网络适配器、IP 地址或 MAC 
 
 ### Automation Steps
 
-1. **准备黄金模板：** 在主镜像上安装 Servy。
-2. **导出基础配置：** 若模板包含标准基础服务定义，运行：
+1.  **准备黄金模板：** 在主镜像上安装 Servy。
+2.  **导出基础配置：** 若模板包含标准基础服务定义，运行：
     ```powershell
     .\Servy-Dump.ps1 -DestinationArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Overwrite
     ```
@@ -327,33 +329,33 @@ Servy 不会检查或将密钥材料绑定到网络适配器、IP 地址或 MAC 
     ```powershell
     .\Servy-Dump.ps1 -DestinationArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Overwrite -Uninstall
     ```
-3. **部署克隆：** 在 VMware 中克隆 VM 并执行标准 Guest OS Customization / Sysprep。
-4. **清除陈旧保险库：** 在克隆的 VM 上，删除从模板继承的数据库和密钥材料。Servy 会在下一次 CLI 操作时使用其加固的 ACL 重新创建这两个文件夹。
+3.  **部署克隆：** 在 VMware 中克隆 VM 并执行标准 Guest OS Customization / Sysprep。
+4.  **清除陈旧保险库：** 在克隆的 VM 上，删除从模板继承的数据库和密钥材料。Servy 会在下一次 CLI 操作时使用其加固的 ACL 重新创建这两个文件夹。
     ```powershell
     Remove-Item -LiteralPath "$env:ProgramData\Servy\db" -Recurse -Force -ErrorAction SilentlyContinue
     Remove-Item -LiteralPath "$env:ProgramData\Servy\security" -Recurse -Force -ErrorAction SilentlyContinue
     ```
     只需从保险库 `%ProgramData%\Servy` 中移除 `db\` 和 `security\` 文件夹。删除整个 `%ProgramData%\Servy` 也会丢弃 `logs\` 和 `recovery\`，这没有必要，且会使您失去模板中的服务历史。
-5. **还原配置：** 在新克隆的 VM 首次启动时，运行：
+5.  **还原配置：** 在新克隆的 VM 首次启动时，运行：
     ```powershell
     .\Servy-Restore.ps1 -DumpArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Install
     ```
     Servy 会自动初始化绑定到新 VM 唯一 `MachineGuid` 和 DPAPI 范围的全新 `aes_key.dat`。
-6. **重新应用登录凭据与二进制加固：** 重新分配自定义服务运行账户凭据（例如通过 Servy Manager、`servy-cli` 或 Servy PowerShell 模块）并强制强制二进制权限：
+6.  **重新应用登录凭据与二进制加固：** 重新分配自定义服务运行账户凭据（例如通过 Servy Manager、`servy-cli` 或 Servy PowerShell 模块）并强制强制二进制权限：
     ```powershell
     .\Set-ServyExePermissions.ps1 -TargetAccount "DOMAIN\svc-runner"
     ```
-7. **移除暂存的 dump 归档：** 归档是明文的（见上方安全警告），且暂存在黄金镜像中时会复制到从该模板部署的每个 VM。在来宾自定义的最后一步删除它：
+7.  **移除暂存的 dump 归档：** 归档是明文的（见上方安全警告），且暂存在黄金镜像中时会复制到从该模板部署的每个 VM。在来宾自定义的最后一步删除它：
     ```powershell
     Remove-Item -LiteralPath "C:\Sysprep\Servy_Base_Dump.zip" -Force -ErrorAction SilentlyContinue
     ```
 
-> [!CAUTION]
+> \[!CAUTION]
 > 仅在模板上删除暂存的 dump 归档不够。因为每个克隆都会从镜像获得自己的副本，必须在还原完成后在每个已部署的 VM 上执行移除。
 
 ## See Also
 
-* [导出与导入服务](./Export-Import-Services) - 配置文件格式和字段参考
-* [安全](./Security) - 保险库、密钥材料和可执行文件加固
-* [Servy PowerShell 模块](./Servy-PowerShell-Module) - `Export-ServyServiceConfig` 和 `Import-ServyServiceConfig`
-* [故障排除](./Troubleshooting) - 还原后的 DPAPI 解密失败
+*   [导出与导入服务](./Export-Import-Services) - 配置文件格式和字段参考
+*   [安全](./Security) - 保险库、密钥材料和可执行文件加固
+*   [Servy PowerShell 模块](./Servy-PowerShell-Module) - `Export-ServyServiceConfig` 和 `Import-ServyServiceConfig`
+*   [故障排除](./Troubleshooting) - 还原后的 DPAPI 解密失败

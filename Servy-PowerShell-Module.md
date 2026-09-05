@@ -1,22 +1,22 @@
 ## 目录
 
-1. [简介](#简介)
-   1. [兼容性与运行时要求](#兼容性与运行时要求)
-1. [安装](#安装)
-1. [用法示例](#用法示例)
-   1. [为何使用参数溅射？](#为何使用参数溅射)
-   1. [安装新服务](#安装新服务)
-   1. [导出服务配置](#导出服务配置)
-   1. [导入服务配置](#导入服务配置)
-   1. [启动、停止、重启与查看状态](#启动停止重启与查看状态)
-   1. [卸载服务](#卸载服务)
-1. [Cmdlet 参考](#cmdlet-参考)
-   1. [Install-ServyService 参数参考](#install-servyservice-参数参考)
-1. [故障排除](#故障排除)
-1. [另见](#另见)
-1. [参考](#参考)
+1.  [简介](#简介)
+    1.  [兼容性与运行时要求](#兼容性与运行时要求)
+2.  [安装](#安装)
+3.  [用法示例](#用法示例)
+    1.  [为何使用参数溅射？](#为何使用参数溅射)
+    2.  [安装新服务](#安装新服务)
+    3.  [导出服务配置](#导出服务配置)
+    4.  [导入服务配置](#导入服务配置)
+    5.  [启动、停止、重启与查看状态](#启动停止重启与查看状态)
+    6.  [卸载服务](#卸载服务)
+4.  [Cmdlet 参考](#cmdlet-参考)
+    1.  [Install-ServyService 参数参考](#install-servyservice-参数参考)
+5.  [故障排除](#故障排除)
+6.  [另见](#另见)
+7.  [参考](#参考)
 
-> [!IMPORTANT]
+> \[!IMPORTANT]
 > **控制台 UI 兼容性**
 > 若应用尝试在视觉上更新命令提示符（如清屏或移动光标），在作为后台服务运行时会崩溃，因为服务没有可见窗口。无需修改代码即可修复：在安装服务时于服务配置中启用 `-EnableConsoleUI` 选项。
 
@@ -28,16 +28,17 @@ Servy PowerShell 模块提供轻量、可脚本化的后台服务管理接口。
 
 PowerShell 模块（`Servy.psm1`）编写为兼容 **PowerShell 2.0 及更高版本**。但其在旧操作系统上的运行能力取决于存在哪个版本的 Servy CLI：
 
-* **Windows 10 / 11 / Server 2016+**：使用 **现代 CLI（.NET 10.0+）**。该版本性能最佳，并利用最新 Windows 安全功能。
-* **Windows 7 SP1 / 8 / Server 2008 R2**：使用 **旧版 CLI（.NET Framework 4.8）**。与此构建搭配时，PowerShell 模块在旧发行版上功能完整。
+*   **Windows 10 / 11 / Server 2016+**：使用 **现代 CLI（.NET 10.0+）**。该版本性能最佳，并利用最新 Windows 安全功能。
+*   **Windows 7 SP1 / 8 / Server 2008 R2**：使用 **旧版 CLI（.NET Framework 4.8）**。与此构建搭配时，PowerShell 模块在旧发行版上功能完整。
 
-> [!NOTE]
+> \[!NOTE]
 > `taskschd/` 下附带的任务计划程序钩子
 > （`ServyFailureEmail.ps1`、`ServyFailureNotification.ps1`、`Get-ServyLastErrors.ps1`、
 > `Servy-Watermark.psm1`）有更严格的要求：
-> - 基于 `Get-WinEvent` 的脚本需要 **PowerShell 5.1+**（Windows 7 SP1 / Server 2008 R2 SP1+）。
-> - Toast 通知需要 **PowerShell 5.1+**（Windows 10 1607+）。
-> 仅 `Servy.psm1` 本身完全兼容 PS 2.0。
+>
+> *   基于 `Get-WinEvent` 的脚本需要 **PowerShell 5.1+**（Windows 7 SP1 / Server 2008 R2 SP1+）。
+> *   Toast 通知需要 **PowerShell 5.1+**（Windows 10 1607+）。
+>     仅 `Servy.psm1` 本身完全兼容 PS 2.0。
 
 ## 安装
 
@@ -78,9 +79,9 @@ Get-ServyHelp -Command "stop"
 
 溅射还可：
 
-* 避免行续接反引号
-* 更易添加或移除参数
-* 在 API 演进时保持示例可读
+*   避免行续接反引号
+*   更易添加或移除参数
+*   在 API 演进时保持示例可读
 
 ### 安装新服务
 
@@ -240,7 +241,7 @@ Uninstall-ServyService @uninstallParams
 | `-EnableConsoleUI` | switch | 否 | 启用控制台 UI（禁用 stdout/stderr 重定向） |
 | `-Quiet` | switch | 否 | 抑制旋转指示器并以非交互方式运行 |
 
-> [!IMPORTANT]
+> \[!IMPORTANT]
 > 若服务在 Local System 以外的账户下运行，必须为该服务账户授予对 `%ProgramData%\Servy` 的 **Modify** 权限，并运行强制加固脚本（`Set-ServyExePermissions.ps1 -TargetAccount "domain\user"`），将二进制可执行文件锁定为 **Read & Execute**，以防止无特权二进制篡改与本地权限提升。脚本位置与执行说明见 [可执行文件权限加固指南](./Security#executable-permission-hardening-mandatory)。
 
 #### 日志
@@ -303,38 +304,46 @@ Uninstall-ServyService @uninstallParams
 有关 CPU 亲和性的更多详情，见 [常见问题](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy)。
 
 ## 故障排除
-1. 传递 `$true` 或 `$false` 时安装失败
+
+1.  传递 `$true` 或 `$false` 时安装失败
 
     PowerShell 中的常见错误是尝试向开关参数传递布尔值（例如 `-Quiet $true`）。
-    * 症状：命令以 “Parameter cannot be found” 错误失败，或更常见的是 PowerShell 将 `$true` 解释为下一个位置参数。在 `Install-ServyService` 中，这常导致 `$true` 被错误地赋给 `-Path` 或 `-Name` 参数，从而使底层 CLI 调用失败。
-    * 修复：移除 `$true` 或 `$false` 引用。使用 `-Quiet` 开启，省略则保持关闭。
-1. “Access Denied” 错误
 
-   大多数 Servy 操作（安装、卸载、启动、停止）直接与 Windows 服务控制管理器交互。
-   * 解决方案：确保 PowerShell 会话以管理员权限运行。若使用 VS Code 等 IDE，请以管理员身份重启。
-1. 服务无法启动
+    *   症状：命令以 “Parameter cannot be found” 错误失败，或更常见的是 PowerShell 将 `$true` 解释为下一个位置参数。在 `Install-ServyService` 中，这常导致 `$true` 被错误地赋给 `-Path` 或 `-Name` 参数，从而使底层 CLI 调用失败。
+    *   修复：移除 `$true` 或 `$false` 引用。使用 `-Quiet` 开启，省略则保持关闭。
+2.  “Access Denied” 错误
 
-   若 `Start-ServyService` 返回成功消息但服务状态仍为 Stopped，问题可能出在应用程序可执行文件或 PreLaunch 配置中。
-   * 解决方案：若安装时配置了 `stdout` 与 `stderr` 日志，请检查它们。
-   * 验证：在命令提示符中手动运行 `-Path` 与 `-Params` 中定义的命令，查看是否立即崩溃。
-1. 找不到 CLI 可执行文件
+    大多数 Servy 操作（安装、卸载、启动、停止）直接与 Windows 服务控制管理器交互。
 
-   在便携模式下，模块期望 `servy-cli.exe` 与 `Servy.psm1` 位于同一文件夹。
-   * 解决方案：确认文件未被分开。若使用已安装版本，确保 `%ProgramFiles%\Servy\` 在系统 **PATH** 中，或该目录中存在这些文件。
-1. 自动化环境中的问题（Ansible/CI/CD）
+    *   解决方案：确保 PowerShell 会话以管理员权限运行。若使用 VS Code 等 IDE，请以管理员身份重启。
+3.  服务无法启动
 
-   若进程尝试绘制交互式进度条或旋转指示器，自动化运行器常会挂起。
-   * 解决方案：在非交互脚本中始终使用 `-Quiet` 开关。这会强制模块输出纯文本日志，而非交互式 UI 元素。
-1. 环境变量格式
+    若 `Start-ServyService` 返回成功消息但服务状态仍为 Stopped，问题可能出在应用程序可执行文件或 PreLaunch 配置中。
 
-   `-EnvVars` 与 `-PreLaunchEnv` 参数需要特定字符串格式。
-   * 要求：使用 `Key=Value` 格式，以分号分隔。
-   * 示例：`-EnvVars "NODE_ENV=production;PORT=3000"`
+    *   解决方案：若安装时配置了 `stdout` 与 `stderr` 日志，请检查它们。
+    *   验证：在命令提示符中手动运行 `-Path` 与 `-Params` 中定义的命令，查看是否立即崩溃。
+4.  找不到 CLI 可执行文件
+
+    在便携模式下，模块期望 `servy-cli.exe` 与 `Servy.psm1` 位于同一文件夹。
+
+    *   解决方案：确认文件未被分开。若使用已安装版本，确保 `%ProgramFiles%\Servy\` 在系统 **PATH** 中，或该目录中存在这些文件。
+5.  自动化环境中的问题（Ansible/CI/CD）
+
+    若进程尝试绘制交互式进度条或旋转指示器，自动化运行器常会挂起。
+
+    *   解决方案：在非交互脚本中始终使用 `-Quiet` 开关。这会强制模块输出纯文本日志，而非交互式 UI 元素。
+6.  环境变量格式
+
+    `-EnvVars` 与 `-PreLaunchEnv` 参数需要特定字符串格式。
+
+    *   要求：使用 `Key=Value` 格式，以分号分隔。
+    *   示例：`-EnvVars "NODE_ENV=production;PORT=3000"`
 
 ## 另见
-* [导出/导入服务](./Export-Import-Services)
+
+*   [导出/导入服务](./Export-Import-Services)
 
 ## 参考
 
-* [Servy.psm1](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/Servy.psm1)
-* [servy-module-examples.ps1](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/servy-module-examples.ps1)
+*   [Servy.psm1](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/Servy.psm1)
+*   [servy-module-examples.ps1](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/servy-module-examples.ps1)

@@ -1,12 +1,12 @@
 ## 目录
 
-1. [简介](#简介)
-1. [图形界面](#图形界面)
-1. [CLI 选项：`--deps`](#cli-选项---deps)
-1. [CLI 示例](#cli-示例)
-1. [PowerShell 选项：`-Deps`](#powershell-选项--deps)
-1. [PowerShell 示例](#powershell-示例)
-1. [依赖树可视化](#依赖树可视化)
+1.  [简介](#简介)
+2.  [图形界面](#图形界面)
+3.  [CLI 选项：`--deps`](#cli-选项---deps)
+4.  [CLI 示例](#cli-示例)
+5.  [PowerShell 选项：`-Deps`](#powershell-选项--deps)
+6.  [PowerShell 示例](#powershell-示例)
+7.  [依赖树可视化](#依赖树可视化)
 
 ## 简介
 
@@ -25,12 +25,14 @@ Servy 支持可选的服务依赖，使服务仅在一个或多个其他 Windows
 ## CLI 选项：`--deps`
 
 `--deps` 命令行选项可在通过 CLI 安装服务时指定一个或多个 Windows 服务依赖。
-* **语法：** `--deps="Service1; Service2; Service3"`
-* Windows 会先启动所列服务（按需启动自动启动类型的依赖）；若任一依赖启动失败或已禁用，本服务将不会启动。
-* 多个依赖可用**分号**分隔。
-* 尤其适用于依赖数据库、消息代理或其他后台服务的应用。
+
+*   **语法：** `--deps="Service1; Service2; Service3"`
+*   Windows 会先启动所列服务（按需启动自动启动类型的依赖）；若任一依赖启动失败或已禁用，本服务将不会启动。
+*   多个依赖可用**分号**分隔。
+*   尤其适用于依赖数据库、消息代理或其他后台服务的应用。
 
 ## CLI 示例
+
 ```powershell
 servy-cli install `
   --name="MyNodeService" `
@@ -45,10 +47,11 @@ servy-cli install `
 ## PowerShell 选项：`-Deps`
 
 `-Deps` 参数可在通过 PowerShell 安装服务时指定一个或多个 Windows 服务依赖。
-* **类型：** `string`（分号分隔的列表，可选）
-* Windows 会先启动所列服务（按需启动自动启动类型的依赖）；若任一依赖启动失败或已禁用，本服务将不会启动。
-* 多个依赖可用**分号**分隔。
-* 适用于依赖数据库、消息代理或其他后台服务的服务。
+
+*   **类型：** `string`（分号分隔的列表，可选）
+*   Windows 会先启动所列服务（按需启动自动启动类型的依赖）；若任一依赖启动失败或已禁用，本服务将不会启动。
+*   多个依赖可用**分号**分隔。
+*   适用于依赖数据库、消息代理或其他后台服务的服务。
 
 ## PowerShell 示例
 
@@ -77,5 +80,5 @@ Servy Manager 中的 Dependencies 选项卡提供从服务控制管理器（SCM�
 
 <img alt="servy-manager-dependencies" src="https://github.com/user-attachments/assets/9d69b45c-4059-4dd1-86f8-a9a5f9a35427" />
 
-> [!TIP]
+> \[!TIP]
 > 可将服务依赖与启动前脚本和健康检查结合使用，以确保服务在复杂环境中可靠启动。

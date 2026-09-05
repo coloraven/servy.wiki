@@ -1,29 +1,29 @@
 ## 目录
 
-1. [开始使用](#开始使用)
-1. [快速示例](#快速示例)
-1. [桌面应用](#桌面应用)
-   1. [服务详细信息](#服务详细信息)
-   1. [日志](#日志)
-   1. [恢复](#恢复)
-   1. [高级](#高级)
-   1. [登录](#登录)
-   1. [启动前](#启动前)
-   1. [启动后](#启动后)
-   1. [停止前](#停止前)
-   1. [停止后](#停止后)
-1. [Manager 应用](#manager-应用)
-   1. [服务](#服务)
-   1. [性能](#性能)
-   1. [控制台](#控制台)
-   1. [依赖](#依赖)
-   1. [日志](#日志-1)
-1. [CLI / PowerShell](#cli--powershell)
-   1. [CLI](#cli)
-   1. [PowerShell](#powershell)
-1. [另请参阅](#另请参阅)
+1.  [开始使用](#开始使用)
+2.  [快速示例](#快速示例)
+3.  [桌面应用](#桌面应用)
+    1.  [服务详细信息](#服务详细信息)
+    2.  [日志](#日志)
+    3.  [恢复](#恢复)
+    4.  [高级](#高级)
+    5.  [登录](#登录)
+    6.  [启动前](#启动前)
+    7.  [启动后](#启动后)
+    8.  [停止前](#停止前)
+    9.  [停止后](#停止后)
+4.  [Manager 应用](#manager-应用)
+    1.  [服务](#服务)
+    2.  [性能](#性能)
+    3.  [控制台](#控制台)
+    4.  [依赖](#依赖)
+    5.  [日志](#日志-1)
+5.  [CLI / PowerShell](#cli--powershell)
+    1.  [CLI](#cli)
+    2.  [PowerShell](#powershell)
+6.  [另请参阅](#另请参阅)
 
-> [!IMPORTANT]
+> \[!IMPORTANT]
 > **控制台 UI 兼容性**
 > 如果应用试图以视觉方式更新命令提示符（例如清屏或移动光标），作为后台服务运行时会崩溃，因为服务没有可见窗口。无需改代码即可修复：在安装服务时，在服务配置中启用 **Enable Console UI** 选项。
 
@@ -33,14 +33,14 @@ Servy 可将任意应用运行为原生 Windows 服务，并全面掌控启动�
 
 你可以通过桌面应用（GUI）、CLI（`servy-cli`）或 PowerShell 管理服务。
 
-> [!IMPORTANT]
+> \[!IMPORTANT]
 > **桌面交互与 Session 0 隔离**
 >
 > Servy 可将任意可执行文件包装为原生 Windows 服务，包括不需要交互式桌面会话的 GUI 应用。与所有 Windows 服务包装器（包括 NSSM 和 WinSW）一样，Servy 进程在 **Session 0** 中执行，该会话处于隔离环境，无法访问交互式桌面。
 >
 > 若尝试将需要交互式桌面的 GUI 应用作为服务运行，它将无法启动或在运行时崩溃，常抛出 Access Violation（`0xC0000005`）或空指针异常等错误。若应用需要活动的桌面会话，请改用其他自动化工具（例如配置为仅在用户登录时运行的 **Windows Task Scheduler**）。
 
-> [!NOTE]
+> \[!NOTE]
 > **开始之前**
 >
 > 安装和管理 Windows 服务需要管理员权限。若使用现代 Windows 工作站或服务器，请选择 .NET 10.0+ 版本。若需支持 Windows 7 SP1 或 Windows Server 2008 R2 等旧平台，请改用 .NET Framework 4.8 版本。
@@ -48,16 +48,19 @@ Servy 可将任意应用运行为原生 Windows 服务，并全面掌控启动�
 要开始使用，请从 [GitHub](https://github.com/aelassas/servy/releases/latest) 下载最新版本，或通过包管理器安装：
 
 **WinGet**
+
 ```powershell
 winget install servy
 ```
 
 **Chocolatey**
+
 ```powershell
 choco install -y servy
 ```
 
 **Scoop**
+
 ```powershell
 scoop bucket add extras
 scoop install servy
@@ -118,7 +121,7 @@ sc.exe start MyService
 
 <img alt="servy-config-logging" src="https://github.com/user-attachments/assets/b79978ec-1740-464d-b9c7-57b2151cc853" />
 
-> [!NOTE]
+> \[!NOTE]
 > 启用调试选项会将敏感信息写入本地日志文件 `%ProgramData%\Servy\logs\Servy.Service.log`。仅在启用本地日志（默认开启）时发生。为保障安全，敏感数据绝不会写入 Windows 事件日志，也不会在 CLI 与 PowerShell 模块中显示。
 
 有关日志的详细信息，请参阅[日志与日志轮转](./Logging-&-Log-Rotation)文档。
@@ -149,13 +152,13 @@ sc.exe start MyService
 
 也可以在以下账户下运行服务：
 
-* `NT AUTHORITY\NetworkService`
-* `NT AUTHORITY\LocalService`
-* 无密码账户
+*   `NT AUTHORITY\NetworkService`
+*   `NT AUTHORITY\LocalService`
+*   无密码账户
 
 <img alt="servy-config-logon-builtin-accounts" src="https://github.com/user-attachments/assets/5681b397-6f38-4a19-9754-c5999e670fd7" />
 
-> [!IMPORTANT]
+> \[!IMPORTANT]
 > 若服务在非 Local System 账户下运行，必须为该服务账户授予 `%ProgramData%\Servy` 的 **Modify** 权限，并运行强制加固脚本（`Set-ServyExePermissions.ps1 -TargetAccount "domain\user"`），将二进制可执行文件锁定为 **Read & Execute**，以防止未授权篡改二进制文件与本地权限提升。脚本位置与执行说明见[可执行文件权限加固指南](./Security#executable-permission-hardening-mandatory)。
 
 ### 启动前
@@ -241,12 +244,13 @@ Servy 包含命令行接口（`servy-cli`）和 [PowerShell 模块](./Servy-Powe
 <img alt="servy-powershell" src="https://github.com/user-attachments/assets/7c3684ee-7337-4967-bf70-d3056a54d8c7" />
 
 ## 另请参阅
-* [安装指南](./Installation-Guide)
-* [使用说明](./Usage)
-* [Servy 桌面应用](./Servy-Desktop-App)
-* [Servy Manager](./Servy-Manager)
-* [Servy CLI](./Servy-CLI)
-* [Servy PowerShell 模块](./Servy-PowerShell-Module)
-* [示例与配方](./Examples-&-Recipes)
-* [导出/导入服务](./Export-Import-Services)
-* [服务事件通知](./Service-Event-Notifications)
+
+*   [安装指南](./Installation-Guide)
+*   [使用说明](./Usage)
+*   [Servy 桌面应用](./Servy-Desktop-App)
+*   [Servy Manager](./Servy-Manager)
+*   [Servy CLI](./Servy-CLI)
+*   [Servy PowerShell 模块](./Servy-PowerShell-Module)
+*   [示例与配方](./Examples-&-Recipes)
+*   [导出/导入服务](./Export-Import-Services)
+*   [服务事件通知](./Service-Event-Notifications)

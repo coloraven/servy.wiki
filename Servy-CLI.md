@@ -1,14 +1,14 @@
 ## 目录
 
-1. [简介](#简介)
-1. [基本用法](#基本用法)
-1. [命令帮助](#命令帮助)
-1. [Install 命令](#install-命令)
-1. [其他命令](#其他命令)
-1. [提示](#提示)
-1. [另见](#另见)
+1.  [简介](#简介)
+2.  [基本用法](#基本用法)
+3.  [命令帮助](#命令帮助)
+4.  [Install 命令](#install-命令)
+5.  [其他命令](#其他命令)
+6.  [提示](#提示)
+7.  [另见](#另见)
 
-> [!IMPORTANT]
+> \[!IMPORTANT]
 > **控制台 UI 兼容性**
 > 若应用尝试在视觉上更新命令提示符（如清屏或移动光标），在作为后台服务运行时会崩溃，因为服务没有可见窗口。无需修改代码即可修复：在安装服务时于服务配置中启用 `--enableConsoleUI` 选项。
 
@@ -20,11 +20,13 @@ Servy 包含专为完整脚本编写、自动化部署以及与 CI/CD 流水线�
 
 默认安装后，`servy-cli` 会位于系统 **PATH** 中——控制此项的选项以及便携包说明见 [安装指南](./Installation-Guide#add-servy-to-path)。
 
-> [!NOTE]
+> \[!NOTE]
 > 在 servy-cli 中，使用单字符快捷方式（如 `-n` 或 `-p`）时不支持等号（`=`）。
 
 ## 基本用法
+
 首先，打开提升权限的命令提示符或 PowerShell 窗口并运行：
+
 ```text
 PS> servy-cli help
 Servy.CLI <version>+<commit>
@@ -56,7 +58,9 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 ```
 
 ## 命令帮助
+
 要查看任意命令的详细帮助，在命令名后追加 `--help`。例如，获取 `start` 命令的帮助：
+
 ```text
 PS> servy-cli start --help
 Servy.CLI <version>+<commit>
@@ -72,6 +76,7 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 ```
 
 ## Install 命令
+
 安装或更新 Windows 服务的主要命令是 `install`。
 
 **快速示例**
@@ -387,13 +392,13 @@ Copyright © 2026 Akram El Assas. All rights reserved.
   --version                       Display version information.
 ```
 
-> [!NOTE]
+> \[!NOTE]
 > 若 `install` 命令中 `--params` 的值包含以 `--` 开头的参数，请使用等号（=）以避免解析问题。示例：`--params="--mode=production --port=7008"`。若没有等号，CLI 可能会将 `--mode` 或 `--port` 解释为自己的选项，而不是服务参数的一部分。
 
-> [!IMPORTANT]
+> \[!IMPORTANT]
 > 若服务在 Local System 以外的账户下运行，必须为该服务账户授予对 `%ProgramData%\Servy` 的 **Modify** 权限，并运行强制加固脚本（`Set-ServyExePermissions.ps1 -TargetAccount "domain\user"`），将二进制可执行文件锁定为 **Read & Execute**，以防止无特权二进制篡改与本地权限提升。脚本位置与执行说明见 [可执行文件权限加固指南](./Security#executable-permission-hardening-mandatory)。
 
-> [!IMPORTANT]
+> \[!IMPORTANT]
 > **安全最佳实践：** 避免在生产环境或脚本中使用敏感标志（例如 `--password`、`--params`、`--envVars`、`--preLaunchEnv`）。将这些值作为命令行参数传递会使其对能够访问 Windows 进程列表或 shell 历史文件的任何用户或进程可见。应改为在运行 install 命令前设置对应的环境变量（例如 `SERVY_PASSWORD`、`SERVY_PROCESS_PARAMETERS`、`SERVY_ENVIRONMENT_VARIABLES`）。更多信息见 [安全](./Security#6-sensitive-command-line-arguments--service-account-credentials) 页面。
 
 以下是使用安全环境变量回退模式安装服务的**推荐**方式：
@@ -431,6 +436,7 @@ Remove-Item Env:SERVY_ENVIRONMENT_VARIABLES
 ```
 
 以下是 `install` 命令的用法示例：
+
 ```powershell
 servy-cli install `
   --name="My NodeJS Service" `
@@ -454,6 +460,7 @@ servy-cli install `
 ```
 
 以下是带启动前脚本的 `install` 命令用法示例：
+
 ```powershell
 servy-cli install `
   --name="MyLegacyService" `
@@ -484,23 +491,26 @@ servy-cli install `
 有关 CPU 亲和性的更多详情，见 [常见问题](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy)。
 
 ## 其他命令
-* `uninstall`：按名称卸载现有服务。
-* `start`：按名称启动 Windows 服务。
-* `stop`：按名称停止 Windows 服务。
-* `restart`：按名称重启 Windows 服务。
-* `status`：按名称获取 Windows 服务状态。
-* `export`：将 Servy Windows 服务配置导出到配置文件。
-* `import`：将 Windows 服务配置导入 Servy 数据库，并可选择安装。
-* `--version`：显示 CLI 版本（全局标志）。
+
+*   `uninstall`：按名称卸载现有服务。
+*   `start`：按名称启动 Windows 服务。
+*   `stop`：按名称停止 Windows 服务。
+*   `restart`：按名称重启 Windows 服务。
+*   `status`：按名称获取 Windows 服务状态。
+*   `export`：将 Servy Windows 服务配置导出到配置文件。
+*   `import`：将 Windows 服务配置导入 Servy 数据库，并可选择安装。
+*   `--version`：显示 CLI 版本（全局标志）。
 
 ## 提示
-* 执行会修改 Windows 服务的命令时，始终以管理员权限运行 CLI。
-* 对任意命令使用 `--help` 标志可显示详细用法与可用选项。
-* 在脚本或 CI/CD 流水线中自动化时，依赖 CLI 的退出码：`0` 表示成功，其他值表示失败。
-* 确保日志文件路径对服务运行所用的用户账户可写，以避免权限问题。
+
+*   执行会修改 Windows 服务的命令时，始终以管理员权限运行 CLI。
+*   对任意命令使用 `--help` 标志可显示详细用法与可用选项。
+*   在脚本或 CI/CD 流水线中自动化时，依赖 CLI 的退出码：`0` 表示成功，其他值表示失败。
+*   确保日志文件路径对服务运行所用的用户账户可写，以避免权限问题。
 
 ## 另见
-* [PowerShell 模块](./Servy-PowerShell-Module)
-* [Servy 自动化与 CI/CD](./Servy-Automation-&-CI-CD)
-* [示例与配方](./Examples-&-Recipes)
-* [导出/导入服务](./Export-Import-Services)
+
+*   [PowerShell 模块](./Servy-PowerShell-Module)
+*   [Servy 自动化与 CI/CD](./Servy-Automation-&-CI-CD)
+*   [示例与配方](./Examples-&-Recipes)
+*   [导出/导入服务](./Export-Import-Services)

@@ -4,88 +4,88 @@
 
 ### [总体概览](#general-overview-1)
 
-1. [Servy 的使用场景是什么？](#whats-the-use-case-for-servy)
-1. [应用应该作为服务运行还是托盘应用？](#should-i-run-an-app-as-a-service-or-a-tray-app)
-1. [“该做成服务的东西本来就该是服务”？](#things-that-should-be-a-service-should-already-be-a-service)
-1. [为什么选择 Windows 服务而不是脱离 Windows 生态？](#why-choose-a-windows-service-instead-of-building-outside-the-windows-ecosystem)
+1.  [Servy 的使用场景是什么？](#whats-the-use-case-for-servy)
+2.  [应用应该作为服务运行还是托盘应用？](#should-i-run-an-app-as-a-service-or-a-tray-app)
+3.  [“该做成服务的东西本来就该是服务”？](#things-that-should-be-a-service-should-already-be-a-service)
+4.  [为什么选择 Windows 服务而不是脱离 Windows 生态？](#why-choose-a-windows-service-instead-of-building-outside-the-windows-ecosystem)
 
 ### [对比](#comparisons-1)
 
-1. [Servy 和 Windows 任务计划程序是一回事吗？](#is-servy-the-same-as-windows-task-scheduler)
-1. [Servy 与 sc.exe 有何不同？](#how-does-servy-compare-to-scexe)
-1. [Servy 与 NSSM 有何不同？](#how-does-servy-compare-to-nssm)
-1. [Servy 与 WinSW 有何不同？](#how-does-servy-compare-to-winsw)
-1. [Servy 与 SrvAny 有何不同？](#how-does-servy-compare-to-srvany)
-1. [Servy 与 Docker Desktop 有何不同？](#how-does-servy-compare-to-docker-desktop)
-1. [Servy 与 Tanuki wrapper 有何不同？是否兼容 Waratek RASP？](#how-does-servy-compare-to-tanukis-wrapper-and-is-it-compatible-with-waratek-rasp)
-1. [Servy 能否在 Windows 上替代 PM2 运行 Node.js？](#can-servy-replace-pm2-for-nodejs-on-windows)
-1. [为什么不用 Microsoft.Extensions.Hosting.WindowsServices？](#why-not-microsoftextensionshostingwindowsservices)
+1.  [Servy 和 Windows 任务计划程序是一回事吗？](#is-servy-the-same-as-windows-task-scheduler)
+2.  [Servy 与 sc.exe 有何不同？](#how-does-servy-compare-to-scexe)
+3.  [Servy 与 NSSM 有何不同？](#how-does-servy-compare-to-nssm)
+4.  [Servy 与 WinSW 有何不同？](#how-does-servy-compare-to-winsw)
+5.  [Servy 与 SrvAny 有何不同？](#how-does-servy-compare-to-srvany)
+6.  [Servy 与 Docker Desktop 有何不同？](#how-does-servy-compare-to-docker-desktop)
+7.  [Servy 与 Tanuki wrapper 有何不同？是否兼容 Waratek RASP？](#how-does-servy-compare-to-tanukis-wrapper-and-is-it-compatible-with-waratek-rasp)
+8.  [Servy 能否在 Windows 上替代 PM2 运行 Node.js？](#can-servy-replace-pm2-for-nodejs-on-windows)
+9.  [为什么不用 Microsoft.Extensions.Hosting.WindowsServices？](#why-not-microsoftextensionshostingwindowsservices)
 
 ### [技术配置](#technical-configuration-1)
 
-1. [Servy 可以把哪些类型的应用作为服务运行？](#what-types-of-applications-can-servy-run-as-a-service)
-1. [如何用 Servy 运行批处理或 PowerShell 等脚本？](#how-do-i-run-scripts-like-batch-or-powershell-with-servy)
-1. [Servy 是否同时支持控制台应用和 GUI 应用？](#does-servy-support-both-console-apps-and-gui-apps)
-1. [能否设置自定义工作目录？](#can-i-set-a-custom-working-directory)
-1. [Servy 是否支持以自定义用户账户运行服务？](#does-servy-support-running-services-under-custom-user-accounts)
-1. [如何更新服务配置？](#how-do-i-update-a-service-configuration)
-1. [能否在自动化部署（CI/CD）中使用 Servy？](#can-i-use-servy-in-automated-deployments-cicd)
+1.  [Servy 可以把哪些类型的应用作为服务运行？](#what-types-of-applications-can-servy-run-as-a-service)
+2.  [如何用 Servy 运行批处理或 PowerShell 等脚本？](#how-do-i-run-scripts-like-batch-or-powershell-with-servy)
+3.  [Servy 是否同时支持控制台应用和 GUI 应用？](#does-servy-support-both-console-apps-and-gui-apps)
+4.  [能否设置自定义工作目录？](#can-i-set-a-custom-working-directory)
+5.  [Servy 是否支持以自定义用户账户运行服务？](#does-servy-support-running-services-under-custom-user-accounts)
+6.  [如何更新服务配置？](#how-do-i-update-a-service-configuration)
+7.  [能否在自动化部署（CI/CD）中使用 Servy？](#can-i-use-servy-in-automated-deployments-cicd)
 
 ### [服务生命周期与钩子](#service-lifecycle--hooks-1)
 
-1. [Servy 是否支持自动重启？](#does-servy-support-automatic-restarts)
-1. [被监控的进程崩溃时会发生什么？](#what-happens-if-the-monitored-process-crashes)
-1. [Servy 是否支持在服务失败时运行脚本？](#does-servy-support-running-a-script-on-service-failure)
-1. [Servy 中的 pre-launch 钩子是什么？](#what-is-the-pre-launch-hook-in-servy)
-1. [pre-launch 钩子失败时会发生什么？](#what-happens-if-the-pre-launch-hook-fails)
-1. [能否向 pre-launch 进程传递参数和环境变量？](#can-i-pass-arguments-and-environment-variables-to-the-pre-launch-process)
-1. [pre-launch 钩子是同步还是异步？](#is-the-pre-launch-hook-synchronous-or-asynchronous)
-1. [Servy 中的 post-launch 钩子是什么？](#what-is-the-post-launch-hook-in-servy)
-1. [post-launch 进程何时执行？](#when-is-the-post-launch-process-executed)
-1. [若在等待 post-launch 时服务停止会怎样？](#what-happens-if-the-service-stops-while-the-post-launch-process-is-waiting)
-1. [能否向 post-launch 进程传递参数？](#can-i-pass-arguments-to-the-post-launch-process)
-1. [能否用 post-launch 运行长时间脚本？](#can-i-use-post-launch-for-long-running-scripts)
-1. [Pre-Stop 与 Post-Stop 钩子有何区别？](#what-is-the-difference-between-a-pre-stop-and-a-post-stop-hook)
-1. [超时为 0 时，Pre-Stop 钩子还会运行吗？](#if-the-timeout-is-0-does-the-pre-stop-hook-still-run)
-1. [Pre-Stop 钩子设为 0 秒超时有何风险？](#what-is-the-danger-of-a-0-second-timeout-on-a-pre-stop-hook)
-1. [更改配置后服务会被重新创建吗？](#is-the-service-recreated-after-config-change)
+1.  [Servy 是否支持自动重启？](#does-servy-support-automatic-restarts)
+2.  [被监控的进程崩溃时会发生什么？](#what-happens-if-the-monitored-process-crashes)
+3.  [Servy 是否支持在服务失败时运行脚本？](#does-servy-support-running-a-script-on-service-failure)
+4.  [Servy 中的 pre-launch 钩子是什么？](#what-is-the-pre-launch-hook-in-servy)
+5.  [pre-launch 钩子失败时会发生什么？](#what-happens-if-the-pre-launch-hook-fails)
+6.  [能否向 pre-launch 进程传递参数和环境变量？](#can-i-pass-arguments-and-environment-variables-to-the-pre-launch-process)
+7.  [pre-launch 钩子是同步还是异步？](#is-the-pre-launch-hook-synchronous-or-asynchronous)
+8.  [Servy 中的 post-launch 钩子是什么？](#what-is-the-post-launch-hook-in-servy)
+9.  [post-launch 进程何时执行？](#when-is-the-post-launch-process-executed)
+10. [若在等待 post-launch 时服务停止会怎样？](#what-happens-if-the-service-stops-while-the-post-launch-process-is-waiting)
+11. [能否向 post-launch 进程传递参数？](#can-i-pass-arguments-to-the-post-launch-process)
+12. [能否用 post-launch 运行长时间脚本？](#can-i-use-post-launch-for-long-running-scripts)
+13. [Pre-Stop 与 Post-Stop 钩子有何区别？](#what-is-the-difference-between-a-pre-stop-and-a-post-stop-hook)
+14. [超时为 0 时，Pre-Stop 钩子还会运行吗？](#if-the-timeout-is-0-does-the-pre-stop-hook-still-run)
+15. [Pre-Stop 钩子设为 0 秒超时有何风险？](#what-is-the-danger-of-a-0-second-timeout-on-a-pre-stop-hook)
+16. [更改配置后服务会被重新创建吗？](#is-the-service-recreated-after-config-change)
 
 ### [日志与监控](#logging--monitoring-1)
 
-1. [能否捕获 stdout 和 stderr 日志？](#can-i-capture-stdout-and-stderr-logs)
-1. [有没有办法实时查看服务日志？](#is-there-a-way-to-view-service-logs-in-real-time)
-1. [Servy 能否在服务失败或重启时发送通知或邮件？](#can-servy-send-notifications-or-emails-on-service-failures-or-restarts)
-1. [Servy 是否提供 CPU 和内存监控？](#does-servy-provide-cpu-and-ram-monitoring)
-1. [如何使用 Heartbeat URL 监控服务？](#how-do-i-monitor-my-service-using-a-heartbeat-url)
-1. [如何将失败告警发送到 Slack、Microsoft Teams、电话或 WhatsApp？](#how-can-i-get-failure-alerts-sent-to-slack-microsoft-teams-phone-call-or-whatsapp)
+1.  [能否捕获 stdout 和 stderr 日志？](#can-i-capture-stdout-and-stderr-logs)
+2.  [有没有办法实时查看服务日志？](#is-there-a-way-to-view-service-logs-in-real-time)
+3.  [Servy 能否在服务失败或重启时发送通知或邮件？](#can-servy-send-notifications-or-emails-on-service-failures-or-restarts)
+4.  [Servy 是否提供 CPU 和内存监控？](#does-servy-provide-cpu-and-ram-monitoring)
+5.  [如何使用 Heartbeat URL 监控服务？](#how-do-i-monitor-my-service-using-a-heartbeat-url)
+6.  [如何将失败告警发送到 Slack、Microsoft Teams、电话或 WhatsApp？](#how-can-i-get-failure-alerts-sent-to-slack-microsoft-teams-phone-call-or-whatsapp)
 
 ### [关闭与进程处理](#shutdown--process-handling-1)
 
-1. [Servy 如何停止应用？](#how-does-servy-stop-the-app)
-1. [Servy 如何防止僵尸进程？](#how-does-servy-prevent-zombie-processes)
-1. [用 Servy 运行 Java 应用时，服务关闭会触发 Java shutdown hooks 吗？](#will-java-shutdown-hooks-run-when-a-servy-service-running-a-java-app-shuts-down)
-1. [Servy 会向 SCM 申请额外的服务关闭时间吗？](#does-servy-make-requests-for-additional-service-shutdown-time)
-1. [Pre-Shutdown 信号具体何时发生？](#when-exactly-does-the-pre-shutdown-signal-occur)
-1. [操作系统关机或重启时会发生什么？](#what-happens-if-the-os-shuts-down-or-reboots)
+1.  [Servy 如何停止应用？](#how-does-servy-stop-the-app)
+2.  [Servy 如何防止僵尸进程？](#how-does-servy-prevent-zombie-processes)
+3.  [用 Servy 运行 Java 应用时，服务关闭会触发 Java shutdown hooks 吗？](#will-java-shutdown-hooks-run-when-a-servy-service-running-a-java-app-shuts-down)
+4.  [Servy 会向 SCM 申请额外的服务关闭时间吗？](#does-servy-make-requests-for-additional-service-shutdown-time)
+5.  [Pre-Shutdown 信号具体何时发生？](#when-exactly-does-the-pre-shutdown-signal-occur)
+6.  [操作系统关机或重启时会发生什么？](#what-happens-if-the-os-shuts-down-or-reboots)
 
 ### [环境与兼容性](#environment--compatibility-1)
 
-1. [为什么需要管理员权限？](#why-do-i-need-admin-privileges)
-1. [Servy 是否兼容较旧的 Windows 版本？](#is-servy-compatible-with-older-windows-versions)
-1. [Servy 能在离线服务器上工作吗？](#does-servy-work-on-offline-servers)
-1. [能否把 Servy 集成到安装程序中且无需额外依赖？](#can-servy-be-used-as-part-of-an-installer-without-requiring-extra-dependencies)
-1. [卸载 Servy 后会发生什么？](#what-happens-if-i-uninstall-servy)
+1.  [为什么需要管理员权限？](#why-do-i-need-admin-privileges)
+2.  [Servy 是否兼容较旧的 Windows 版本？](#is-servy-compatible-with-older-windows-versions)
+3.  [Servy 能在离线服务器上工作吗？](#does-servy-work-on-offline-servers)
+4.  [能否把 Servy 集成到安装程序中且无需额外依赖？](#can-servy-be-used-as-part-of-an-installer-without-requiring-extra-dependencies)
+5.  [卸载 Servy 后会发生什么？](#what-happens-if-i-uninstall-servy)
 
 ### [高级与特定场景](#advanced--specific-scenarios-1)
 
-1. [Servy 是否支持为被包装进程设置环境变量？](#does-servy-support-environment-variables-for-the-wrapped-process)
-1. [Servy 是否支持服务依赖？](#does-servy-support-service-dependencies)
-1. [Servy 是否支持 gMSA 与 AD 登录？](#does-servy-support-gmsa-and-ad-log-on)
-1. [为什么应用作为 Windows 服务运行时 Excel COM 自动化会失败？](#why-does-excel-com-automation-fail-when-my-application-runs-as-a-windows-service)
-1. [能否用 Azure 登录通过 Servy 将 OneDrive 作为服务运行？](#can-servy-run-onedrive-as-a-service-using-azure-login)
-1. [Servy 是否支持类似 ClickOnce 的更新行为？](#does-servy-support-clickonce-like-update-behavior)
-1. [能否用 PowerShell 脚本通过 Servy 以服务方式运行 Windows Update？](#can-servy-run-windows-update-from-a-powershell-script-as-a-service)
-1. [如何以及为何应在 Servy 中使用 CPU 亲和性？](#how-and-why-should-i-use-cpu-affinity-with-servy)
+1.  [Servy 是否支持为被包装进程设置环境变量？](#does-servy-support-environment-variables-for-the-wrapped-process)
+2.  [Servy 是否支持服务依赖？](#does-servy-support-service-dependencies)
+3.  [Servy 是否支持 gMSA 与 AD 登录？](#does-servy-support-gmsa-and-ad-log-on)
+4.  [为什么应用作为 Windows 服务运行时 Excel COM 自动化会失败？](#why-does-excel-com-automation-fail-when-my-application-runs-as-a-windows-service)
+5.  [能否用 Azure 登录通过 Servy 将 OneDrive 作为服务运行？](#can-servy-run-onedrive-as-a-service-using-azure-login)
+6.  [Servy 是否支持类似 ClickOnce 的更新行为？](#does-servy-support-clickonce-like-update-behavior)
+7.  [能否用 PowerShell 脚本通过 Servy 以服务方式运行 Windows Update？](#can-servy-run-windows-update-from-a-powershell-script-as-a-service)
+8.  [如何以及为何应在 Servy 中使用 CPU 亲和性？](#how-and-why-should-i-use-cpu-affinity-with-servy)
 
 ## Introduction
 
@@ -268,12 +268,15 @@ Servy 会等待服务的 **Start Timeout**（默认 10 秒，可通过 Start Tim
 可以。post-launch 进程独立于主服务进程运行。
 
 ### What is the difference between a Pre-Stop and a Post-Stop hook?
+
 **Pre-Stop 钩子**在向进程发送主停止信号（`Ctrl+C` 控制台控制事件，`CTRL_C_EVENT`）*之前*执行。用于从负载均衡器移除节点或完成当前工作等任务。**Post-Stop 钩子**在进程完全退出*之后*运行，通常用于清理临时文件、释放锁或发送最终日志。
 
 ### If the timeout is 0, does the Pre-Stop hook still run?
+
 会触发钩子，但编排器不会阻塞或等待其完成。它会立即向主进程发送停止信号（先 `Ctrl+C`，在停止超时后回退到 `TerminateProcess`）。这对只需记录事件、无需在进程退出前清理的“仅通知”钩子很有用。
 
 ### What is the danger of a 0-second timeout on a Pre-Stop hook?
+
 主要风险是竞态条件。若 Pre-Stop 钩子旨在“排空”流量或保存状态，而主进程在 10 毫秒后退出，钩子很可能在执行中途被终止。仅对非关键副作用（例如向 Slack 频道发送“再见”消息）使用 0 超时。
 
 ### Is the service recreated after config change?
@@ -284,9 +287,9 @@ Servy 会等待服务的 **Start Timeout**（默认 10 秒，可通过 Start Tim
 
 仅在以下情况 Service SID 会改变：
 
-* 删除并重新安装（先卸载再安装）服务
-* 以不同名称重新创建服务
-* 显式更改服务名称
+*   删除并重新安装（先卸载再安装）服务
+*   以不同名称重新创建服务
+*   显式更改服务名称
 
 这些情况下，Windows 会生成新的 SID，分配给旧 SID 的权限不会延续。
 
@@ -307,14 +310,15 @@ Servy 会等待服务的 **Start Timeout**（默认 10 秒，可通过 Start Tim
 ### Does Servy provide CPU and RAM monitoring?
 
 可以。Servy Manager 提供 CPU 与内存监控，可通过两种视图访问：
- * **Services Tab（网格视图）：** 实时概览各已配置服务的资源占用。
- * **Performance Tab（实时图表）：** 实时显示 CPU 与内存占用，便于详细监控。
+
+*   **Services Tab（网格视图）：** 实时概览各已配置服务的资源占用。
+*   **Performance Tab（实时图表）：** 实时显示 CPU 与内存占用，便于详细监控。
 
 指标细节包括：
 
- * **CPU：** 占用按整机总容量的百分比报告，与 Windows 任务管理器 CPU 列的行为一致。
- * **RAM：** Servy 报告进程的**已提交私有内存**（服务请求的未共享内存总量，包括当前已换出到磁盘的内存）。
- * **进程树聚合：** Servy 动态汇总整个进程树的指标。这意味着报告的性能数据包含被包装的核心服务进程，以及由其产生的所有活动子进程与后代进程。
+*   **CPU：** 占用按整机总容量的百分比报告，与 Windows 任务管理器 CPU 列的行为一致。
+*   **RAM：** Servy 报告进程的**已提交私有内存**（服务请求的未共享内存总量，包括当前已换出到磁盘的内存）。
+*   **进程树聚合：** Servy 动态汇总整个进程树的指标。这意味着报告的性能数据包含被包装的核心服务进程，以及由其产生的所有活动子进程与后代进程。
 
 **关于 RAM 数值的说明：** 将 Servy 与任务管理器对比的运维人员会注意到，Servy 的 RAM 数值通常高于任务管理器默认的“内存”列。这是有意为之。任务管理器默认显示 *Private Working Set*（当前位于物理 RAM 中的内存）。由于 Windows 在压力下会积极将后台服务内存换出到磁盘，Working Set 对监控后台服务并不可靠。Servy 使用 Commit Size，确保你看到服务的真实内存占用，从而更容易发现内存泄漏与实际资源消耗。
 
@@ -324,31 +328,32 @@ Servy 内置向 [healthchecks.io](https://healthchecks.io/) 或 Uptime Kuma 等�
 
 在服务设置中配置以下字段：
 
-* **Heartbeat URL：** 设置监控端点（例如 `https://hc-ping.com/your-uuid`）。
-* **Heartbeat URL Timeout：** 将 HTTP 请求超时设为 2 到 30 秒（默认 10 秒）。
-* **Heartbeat URL Flags：** 启用后，服务启动时追加 `/start`，进程恢复失败时追加 `/fail`。
+*   **Heartbeat URL：** 设置监控端点（例如 `https://hc-ping.com/your-uuid`）。
+*   **Heartbeat URL Timeout：** 将 HTTP 请求超时设为 2 到 30 秒（默认 10 秒）。
+*   **Heartbeat URL Flags：** 启用后，服务启动时追加 `/start`，进程恢复失败时追加 `/fail`。
 
 配置后，Servy 会自动处理探测：
-* **启动：** 向 `https://hc-ping.com/your-uuid/start` 发送 GET 请求（若启用 flags）。
-* **健康运行：** 在稳态健康检查通过时向 `https://hc-ping.com/your-uuid` 发送 GET；若该次通过前曾有一次或多次失败检查，则发往 `.../start`（若启用 flags）。
-* **失败或崩溃：** 在发生崩溃或恢复尝试耗尽时，向 `https://hc-ping.com/your-uuid/fail` 发送 GET（若启用 flags）。
+
+*   **启动：** 向 `https://hc-ping.com/your-uuid/start` 发送 GET 请求（若启用 flags）。
+*   **健康运行：** 在稳态健康检查通过时向 `https://hc-ping.com/your-uuid` 发送 GET；若该次通过前曾有一次或多次失败检查，则发往 `.../start`（若启用 flags）。
+*   **失败或崩溃：** 在发生崩溃或恢复尝试耗尽时，向 `https://hc-ping.com/your-uuid/fail` 发送 GET（若启用 flags）。
 
 ### How can I get failure alerts sent to Slack, Microsoft Teams, Phone Call, or WhatsApp?
 
 Servy 依赖带外监控服务投递实时事故告警。将 Servy 的 **Heartbeat URL** 指向 [healthchecks.io](https://healthchecks.io/) 等探测提供商，后者可原生连接下游通知平台。
 
-1. 在监控服务（例如 `healthchecks.io`）中创建检查项，并复制其唯一探测 URL。
-2. 将 URL 填入 Servy 的 **Heartbeat URL** 设置，并启用 **Heartbeat URL Flags**。
-3. 在监控服务仪表板中，附加你偏好的集成渠道。
+1.  在监控服务（例如 `healthchecks.io`）中创建检查项，并复制其唯一探测 URL。
+2.  将 URL 填入 Servy 的 **Heartbeat URL** 设置，并启用 **Heartbeat URL Flags**。
+3.  在监控服务仪表板中，附加你偏好的集成渠道。
 
 当 Servy 发送 `/fail` 信号，或因主机宕机停止探测时，监控平台会向已配置渠道触发告警，包括：
 
-* **聊天与协作：** Slack、Microsoft Teams、Discord、Telegram、WhatsApp、Signal、Google Chat、Matrix、Mattermost、Rocket.Chat、Zulip。
-* **事故管理与 Webhooks：** PagerDuty、Opsgenie、Splunk On-Call、Spike.sh、PagerTree、自定义 Webhooks。
-* **直接通知：** Email、SMS、Phone Call、Pushbullet、Pushover、ntfy、Gotify。
-* **问题与事件跟踪：** GitHub Issues、Trello、Prometheus。
+*   **聊天与协作：** Slack、Microsoft Teams、Discord、Telegram、WhatsApp、Signal、Google Chat、Matrix、Mattermost、Rocket.Chat、Zulip。
+*   **事故管理与 Webhooks：** PagerDuty、Opsgenie、Splunk On-Call、Spike.sh、PagerTree、自定义 Webhooks。
+*   **直接通知：** Email、SMS、Phone Call、Pushbullet、Pushover、ntfy、Gotify。
+*   **问题与事件跟踪：** GitHub Issues、Trello、Prometheus。
 
-> [!TIP]
+> \[!TIP]
 > 若需本地或隔离告警、不依赖外部探测服务，也可使用 Servy 的 **Failure Program Path**，在所有恢复尝试失败后执行本地脚本（例如调用 Slack Webhook 的 PowerShell 脚本）。
 
 ## Shutdown & Process Handling
@@ -439,28 +444,31 @@ OneDrive 通常需要交互式登录，服务无法完成。不过，你可以�
 
 默认情况下，Windows 操作系统调度器会将进程分布到所有可用的逻辑 CPU 核心。设置 **CPU Affinity** 会将被包装进程绑定到特定的 CPU 核心子集上运行。这尤其适用于：
 
-* **资源隔离：** 防止高 CPU 或计算密集型后台服务饿死关键系统进程或其他同机服务。
-* **性能优化：** 将缓存敏感或单线程工作负载固定到专用核心，以减少上下文切换与 L1/L2/L3 缓存颠簸。
-* **许可合规：** 将遗留或专有软件限制在固定数量的已授权核心上。
+*   **资源隔离：** 防止高 CPU 或计算密集型后台服务饿死关键系统进程或其他同机服务。
+*   **性能优化：** 将缓存敏感或单线程工作负载固定到专用核心，以减少上下文切换与 L1/L2/L3 缓存颠簸。
+*   **许可合规：** 将遗留或专有软件限制在固定数量的已授权核心上。
 
 **如何在 Servy 中设置 CPU 亲和性**
 
 Servy 接受以 **核心范围**、**逗号分隔列表** 或 **十六进制位掩码** 指定的 CPU 亲和性：
 
-* **核心列表 / 范围：** `"0-3,8"`（核心 0、1、2、3 与 8）或 `"0,2,4"`（核心 0、2 与 4）。
-* **十六进制位掩码：** `"0xFF00"`（将进程固定到核心 8 到 15）。
-* **通用 CPU 0：** `"0"` 或 `"0x1"`（在任意机器上将进程固定到核心 0）。
+*   **核心列表 / 范围：** `"0-3,8"`（核心 0、1、2、3 与 8）或 `"0,2,4"`（核心 0、2 与 4）。
+*   **十六进制位掩码：** `"0xFF00"`（将进程固定到核心 8 到 15）。
+*   **通用 CPU 0：** `"0"` 或 `"0x1"`（在任意机器上将进程固定到核心 0）。
 
 #### 示例配置
 
 ##### 1. Servy Desktop App（GUI）
+
 在 **Servy Desktop App** 中添加或编辑服务时：
-1. 转到 **Main** 选项卡。
-2. 找到 **CPU Affinity** 字段。
-3. 输入所需的 CPU 掩码或核心列表（例如 `0-3,8`、`0,2,4` 或 `0xFF00`）。
-4. 点击 **Install**，然后 **Restart**。
+
+1.  转到 **Main** 选项卡。
+2.  找到 **CPU Affinity** 字段。
+3.  输入所需的 CPU 掩码或核心列表（例如 `0-3,8`、`0,2,4` 或 `0xFF00`）。
+4.  点击 **Install**，然后 **Restart**。
 
 ##### 2. CLI 用法
+
 ```cmd
 servy-cli install --name="MyService" --path="C:\Apps\Worker.exe" --cpuAffinity="0-3,8"
 ```
@@ -507,10 +515,10 @@ Install-ServyService @installParams
 
 在 Windows CPU 亲和性位掩码中，**每个比特位直接对应一个 CPU 核心索引**：
 
-* **Bit 0**（最右边的位）→ 核心 0
-* **Bit 1** → 核心 1
-* ...
-* **Bit** *N* → 核心 $N$
+*   **Bit 0**（最右边的位）→ 核心 0
+*   **Bit 1** → 核心 1
+*   ...
+*   **Bit** *N* → 核心 $N$
 
 要查看启用了哪些核心，将十六进制值 `0xFF00` 展开为 16 位二进制表示（每个十六进制数字代表 4 位）：
 
@@ -520,7 +528,7 @@ Install-ServyService @installParams
 
 合成为 16 位数：
 
-$$\text{Binary: } 1111\ 1111\ 0000\ 0000_2$$
+$$\text{Binary: } 1111\ 1111\ 0000\ 0000\_2$$
 
 ##### 2. 将二进制位映射到处理器核心
 
@@ -533,8 +541,8 @@ Binary Bit Value:      1  1  1  1  1  1  1  1 |  0  0  0  0  0  0  0  0
                          Cores 8 to 15 ON           Cores 0 to 7 OFF
 ```
 
-* **Bits 0 through 7** 设为 `0` $\rightarrow$ 核心 0–7 **禁用**。
-* **Bits 8 through 15** 设为 `1` $\rightarrow$ 核心 8–15 **启用**。
+*   **Bits 0 through 7** 设为 `0` $\rightarrow$ 核心 0–7 **禁用**。
+*   **Bits 8 through 15** 设为 `1` $\rightarrow$ 核心 8–15 **启用**。
 
 由于 bits 8 到 15 均为 `1`，配置此亲和性掩码的任何进程都会被固定为仅在**核心 8、9、10、11、12、13、14 与 15**上执行。
 
@@ -542,7 +550,7 @@ Binary Bit Value:      1  1  1  1  1  1  1  1 |  0  0  0  0  0  0  0  0
 
 要以编程方式计算位掩码值，对每个已启用核心索引 $k$ 求二的幂（$2^k$）之和：
 
-$$\text{AffinityMask} = \sum_{k=8}^{15} 2^k$$
+$$\text{AffinityMask} = \sum\_{k=8}^{15} 2^k$$
 
 ```math
 \begin{aligned}
@@ -554,8 +562,8 @@ $$\text{AffinityMask} = \sum_{k=8}^{15} 2^k$$
 
 将十进制 $65,280$ 转换为十六进制得到 `0xFF00`：
 
-* $65,280 / 4096 = \mathbf{15} \rightarrow \mathbf{F}$
-* $(65,280 \pmod{4096}) / 256 = \mathbf{15} \rightarrow \mathbf{F}$
-* 剩余余数 $= 0 \rightarrow \mathbf{00}$
+*   $65,280 / 4096 = \mathbf{15} \rightarrow \mathbf{F}$
+*   $(65,280 \pmod{4096}) / 256 = \mathbf{15} \rightarrow \mathbf{F}$
+*   剩余余数 $= 0 \rightarrow \mathbf{00}$
 
 结果：**`0xFF00`**

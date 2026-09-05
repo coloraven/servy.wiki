@@ -1,24 +1,24 @@
 ## 目录
 
-1. [简介](#简介)
-1. [文件位置与先决条件](#文件位置与先决条件)
-   1. [先决条件](#先决条件)
-   1. [设置文件位置](#设置文件位置)
-1. [日志配置](#日志配置)
-   1. [日志级别（`LogLevel`）](#日志级别loglevel)
-   1. [日志滚动间隔（`LogRollingInterval`）](#日志滚动间隔logrollinginterval)
-1. [设置参考](#设置参考)
-   1. [共享核心设置](#共享核心设置)
-   1. [常规日志](#常规日志)
-   1. [Servy Windows 服务](#servy-windows-服务)
-   1. [Restarter 设置](#restarter-设置)
-   1. [桌面应用设置](#桌面应用设置)
-   1. [Manager 应用设置](#manager-应用设置)
-   1. [CLI 设置](#cli-设置)
-1. [构建配置示例](#构建配置示例)
-   1. [现代构建（.NET 10.0+）](#现代构建net-100)
-   1. [旧版构建（.NET Framework 4.8）](#旧版构建net-framework-48)
-1. [另见](#另见)
+1.  [简介](#简介)
+2.  [文件位置与先决条件](#文件位置与先决条件)
+    1.  [先决条件](#先决条件)
+    2.  [设置文件位置](#设置文件位置)
+3.  [日志配置](#日志配置)
+    1.  [日志级别（`LogLevel`）](#日志级别loglevel)
+    2.  [日志滚动间隔（`LogRollingInterval`）](#日志滚动间隔logrollinginterval)
+4.  [设置参考](#设置参考)
+    1.  [共享核心设置](#共享核心设置)
+    2.  [常规日志](#常规日志)
+    3.  [Servy Windows 服务](#servy-windows-服务)
+    4.  [Restarter 设置](#restarter-设置)
+    5.  [桌面应用设置](#桌面应用设置)
+    6.  [Manager 应用设置](#manager-应用设置)
+    7.  [CLI 设置](#cli-设置)
+5.  [构建配置示例](#构建配置示例)
+    1.  [现代构建（.NET 10.0+）](#现代构建net-100)
+    2.  [旧版构建（.NET Framework 4.8）](#旧版构建net-framework-48)
+6.  [另见](#另见)
 
 ## 简介
 
@@ -27,8 +27,9 @@
 ## 文件位置与先决条件
 
 ### 先决条件
-* **管理员权限**：必须以**管理员**身份运行文本编辑器（如 VS Code、Notepad++），才能保存对 `%ProgramFiles%` 或 `%ProgramData%` 的更改。
-* **需要重启**：对配置文件的更改不会动态生效。必须重启关联应用（Desktop/Manager）或 Windows 服务（通过 SCM 或 CLI）后更改才会应用。
+
+*   **管理员权限**：必须以**管理员**身份运行文本编辑器（如 VS Code、Notepad++），才能保存对 `%ProgramFiles%` 或 `%ProgramData%` 的更改。
+*   **需要重启**：对配置文件的更改不会动态生效。必须重启关联应用（Desktop/Manager）或 Windows 服务（通过 SCM 或 CLI）后更改才会应用。
 
 ### 设置文件位置
 
@@ -41,7 +42,7 @@
 | **Manager 应用** | `%ProgramFiles%\Servy\appsettings.manager.json` | `...\Servy.Manager.exe.config` |
 | **CLI** | `%ProgramFiles%\Servy\appsettings.cli.json` | `...\servy-cli.exe.config` |
 
-> [!NOTE]
+> \[!NOTE]
 > 对于 Servy v8.7 及更早版本，桌面应用与服务的设置文件名为 `appsettings.json`。Servy v8.8+ 请参见上表。
 
 ## 日志配置
@@ -51,6 +52,7 @@ Servy 使用双通道日志引擎，同时写入 **Windows 事件日志**（用�
 **日志目录：** `%ProgramData%\Servy\logs\`
 
 ### 日志级别（`LogLevel`）
+
 决定输出详细程度。值不区分大小写。
 
 | 级别 | 目标 | 说明 |
@@ -62,18 +64,19 @@ Servy 使用双通道日志引擎，同时写入 **Windows 事件日志**（用�
 | **NONE** | **无** | 完全禁用日志引擎。 |
 
 ### 日志滚动间隔（`LogRollingInterval`）
+
 决定新日志文件的创建频率。自 Servy v7.8+ 起可用。
 
-> [!IMPORTANT]
+> \[!IMPORTANT]
 > **大小轮转优先**：`LogRotationSizeMB` 限制始终优先。若日志在时间间隔（如 `Monthly`）之前达到大小限制（如 10MB），将立即轮转以防止磁盘溢出。
 
-* `Daily`：在每个新日历日开始时轮转。**默认为 UTC**；设置
+*   `Daily`：在每个新日历日开始时轮转。**默认为 UTC**；设置
     `UseLocalTimeForRotation: true` 以在服务器本地时间午夜轮转。
-* `Weekly`：每个日历周轮转一次（ISO 8601、FirstFourDayWeek、周一为
+*   `Weekly`：每个日历周轮转一次（ISO 8601、FirstFourDayWeek、周一为
     第一天）。**默认为 UTC**；设置 `UseLocalTimeForRotation: true` 以使用本地时间。
-* `Monthly`：在每个日历月的第一天轮转。**默认为 UTC**；
+*   `Monthly`：在每个日历月的第一天轮转。**默认为 UTC**；
     设置 `UseLocalTimeForRotation: true` 以使用本地时间。
-* `None`：**（默认）** 文件仅在达到大小限制时轮转。
+*   `None`：**（默认）** 文件仅在达到大小限制时轮转。
 
 ## 设置参考
 
@@ -83,11 +86,11 @@ Servy 使用双通道日志引擎，同时写入 **Windows 事件日志**（用�
 
 这些设置配置整个 Servy 生态系统的数据存储与加密位置。每个 Servy 组件都会读取这些键。
 
-> [!CAUTION]
+> \[!CAUTION]
 > **跨组件一致与路径格式**
 >
-> * **需要绝对路径：** 在 JSON 配置文件中，连接字符串中的环境变量（如 `%ProgramData%`）不会自动展开。始终指定完整绝对路径（例如 `C:\\ProgramData\\Servy\\db\\Servy.db`），并转义反斜杠（`\\\\`）。
-> * **一致性：** 若覆盖这些设置中的任一项，**必须在所有组件中应用完全相同的值**（`appsettings.service.json`、`appsettings.restarter.json`、`appsettings.desktop.json`、`appsettings.manager.json` 与 `appsettings.cli.json`）。
+> *   **需要绝对路径：** 在 JSON 配置文件中，连接字符串中的环境变量（如 `%ProgramData%`）不会自动展开。始终指定完整绝对路径（例如 `C:\\ProgramData\\Servy\\db\\Servy.db`），并转义反斜杠（`\\\\`）。
+> *   **一致性：** 若覆盖这些设置中的任一项，**必须在所有组件中应用完全相同的值**（`appsettings.service.json`、`appsettings.restarter.json`、`appsettings.desktop.json`、`appsettings.manager.json` 与 `appsettings.cli.json`）。
 
 | 设置 | 默认示例 | 说明 |
 | :--- | :--- | :--- |
@@ -96,6 +99,7 @@ Servy 使用双通道日志引擎，同时写入 **Windows 事件日志**（用�
 | `Security:AESIVFilePath` | `C:\ProgramData\Servy\security\aes_iv.dat` | **（旧版）** v1 密码格式（Servy < 6.5）使用的静态 AES 初始化向量（IV）文件绝对路径。当前构建中未使用（`AllowLegacyV1Decryption = false`）。 |
 
 以下是共享核心设置示例文件 `appsettings.service.json`：
+
 ```json
 {
   "ConnectionStrings": {
@@ -108,6 +112,7 @@ Servy 使用双通道日志引擎，同时写入 **Windows 事件日志**（用�
 ```
 
 以下是共享核心设置示例文件 `Servy.Service.Net48.exe.config`：
+
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
@@ -130,10 +135,10 @@ Servy 使用双通道日志引擎，同时写入 **Windows 事件日志**（用�
 | `UseLocalTimeForRotation` | `false` | 确定基于日期的日志轮转边界时使用本地系统时间而非 UTC。 |
 | `LogRollingInterval` | `None` | 基于日期的轮转间隔：`Daily`、`Weekly`、`Monthly` 或 `None`。参见上文日志滚动间隔一节。自 Servy v7.8+ 起可用。 |
 
-> [!NOTE]
+> \[!NOTE]
 > `EnableEventLog` 设置主要由 **Servy Windows 服务**包装器与 **Servy Windows 服务 Restarter** 实用程序遵守。在 **CLI**、**桌面应用**或 **Manager 应用**配置中设置此项无效。
 
-> [!WARNING]
+> \[!WARNING]
 > **`EnableEventLog: false` 对服务失败诊断的副作用**
 >
 > 将 `EnableEventLog` 设为 `false` 会同时禁用 Servy 的事件记录器与框架的自动服务状态日志（`AutoLog = false`）。
@@ -176,7 +181,7 @@ Servy 使用双通道日志引擎，同时写入 **Windows 事件日志**（用�
 | `DesktopAppPublishPath` | `.\Servy.exe` | 从 Manager 启动的 Servy 桌面应用路径。若非绝对路径，则相对于 Manager 的基目录解析。 |
 | `General Logging` | - | 使用上文**常规日志**一节中的设置。 |
 
-> [!NOTE]
+> \[!NOTE]
 > 为防止 SCM 争用，实际批量操作并行度上限为：`Math.Max(1, Math.Min(Environment.ProcessorCount * 2, MaxBulkOperationParallelism))`。
 
 ### CLI 设置
@@ -188,7 +193,9 @@ Servy 使用双通道日志引擎，同时写入 **Windows 事件日志**（用�
 ## 构建配置示例
 
 ### 现代构建（.NET 10.0+）
+
 **文件：** `%ProgramData%\Servy\appsettings.service.json`（Servy Windows 服务包装器）
+
 ```json
 {
   "Timing": {
@@ -205,8 +212,9 @@ Servy 使用双通道日志引擎，同时写入 **Windows 事件日志**（用�
 }
 ```
 
-> [!TIP]
+> \[!TIP]
 > 若只想禁用写入 Windows 事件日志，同时为所有 Servy 服务保留本地文件日志，可创建内容如下的 `%ProgramData%\Servy\appsettings.service.json` 文件：
+>
 > ```json
 > {
 >   "EnableEventLog": false
@@ -214,7 +222,9 @@ Servy 使用双通道日志引擎，同时写入 **Windows 事件日志**（用�
 > ```
 
 ### 旧版构建（.NET Framework 4.8）
+
 **文件：** `%ProgramData%\Servy\Servy.Service.Net48.exe.config`（Servy Windows 服务包装器）
+
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
@@ -233,6 +243,7 @@ Servy 使用双通道日志引擎，同时写入 **Windows 事件日志**（用�
 ```
 
 ## 另见
-* [日志与日志轮转](./Logging-&-Log-Rotation)
-* [Servy Manager](./Servy-Manager)
-* [安装指南](./Installation-Guide)
+
+*   [日志与日志轮转](./Logging-&-Log-Rotation)
+*   [Servy Manager](./Servy-Manager)
+*   [安装指南](./Installation-Guide)

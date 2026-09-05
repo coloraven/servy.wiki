@@ -1,22 +1,22 @@
 ## 目录
 
-1. [简介](#简介)
-1. [概览](#概览)
-   1. [服务详细信息](#服务详细信息)
-   1. [日志](#日志)
-   1. [恢复](#恢复)
-   1. [高级](#高级)
-   1. [登录](#登录)
-   1. [启动前](#启动前)
-   1. [启动后](#启动后)
-   1. [停止前](#停止前)
-   1. [停止后](#停止后)
-1. [功能](#功能)
-1. [可用性](#可用性)
-1. [使用方法](#使用方法)
-1. [另请参阅](#另请参阅)
+1.  [简介](#简介)
+2.  [概览](#概览)
+    1.  [服务详细信息](#服务详细信息)
+    2.  [日志](#日志)
+    3.  [恢复](#恢复)
+    4.  [高级](#高级)
+    5.  [登录](#登录)
+    6.  [启动前](#启动前)
+    7.  [启动后](#启动后)
+    8.  [停止前](#停止前)
+    9.  [停止后](#停止后)
+3.  [功能](#功能)
+4.  [可用性](#可用性)
+5.  [使用方法](#使用方法)
+6.  [另请参阅](#另请参阅)
 
-> [!IMPORTANT]
+> \[!IMPORTANT]
 > **控制台 UI 兼容性**
 > 如果应用试图以视觉方式更新命令提示符（例如清屏或移动光标），作为后台服务运行时会崩溃，因为服务没有可见窗口。无需改代码即可修复：在安装服务时，在服务配置中启用 **Enable Console UI** 选项。
 
@@ -28,7 +28,7 @@ Servy 提供直观界面，可将任意应用运行为原生 Windows 服务，�
 
 无论托管 Web 服务器、后台工作进程还是数据库，Servy 桌面应用都通过清晰的选项卡式界面简化部署与维护。
 
-> [!NOTE]
+> \[!NOTE]
 > 若在远程管理工具（如 MeshCentral、TeamViewer 或 AnyDesk）中出现空白屏幕，请从管理员命令提示符使用以下命令运行桌面应用：`Servy.exe --force-sr`
 
 ## 概览
@@ -49,7 +49,7 @@ Servy 提供直观界面，可将任意应用运行为原生 Windows 服务，�
 
 <img alt="servy-config-logging" src="https://github.com/user-attachments/assets/b79978ec-1740-464d-b9c7-57b2151cc853" />
 
-> [!NOTE]
+> \[!NOTE]
 > 启用调试选项会将敏感信息写入本地日志文件 `%ProgramData%\Servy\logs\Servy.Service.log`。仅在启用本地日志（默认开启）时发生。为保障安全，敏感数据绝不会写入 Windows 事件日志，也不会在 CLI 与 PowerShell 模块中显示。
 
 有关日志的详细信息，请参阅[日志与日志轮转](./Logging-&-Log-Rotation)文档。
@@ -82,13 +82,13 @@ Servy 使用 AES 安全加密存储的密码。更多细节见[安全性](./Secu
 
 也可以在以下账户下运行服务：
 
-- `NT AUTHORITY\NetworkService`
-- `NT AUTHORITY\LocalService`
-- 无密码账户
+*   `NT AUTHORITY\NetworkService`
+*   `NT AUTHORITY\LocalService`
+*   无密码账户
 
 <img alt="servy-config-logon-builtin-accounts" src="https://github.com/user-attachments/assets/5681b397-6f38-4a19-9754-c5999e670fd7" />
 
-> [!IMPORTANT]
+> \[!IMPORTANT]
 > 若服务在非 Local System 账户下运行，必须为该服务账户授予 `%ProgramData%\Servy` 的 **Modify** 权限，并运行强制加固脚本（`Set-ServyExePermissions.ps1 -TargetAccount "domain\user"`），将二进制可执行文件锁定为 **Read & Execute**，以防止未授权篡改二进制文件与本地权限提升。脚本位置与执行说明见[可执行文件权限加固指南](./Security#executable-permission-hardening-mandatory)。
 
 ### 启动前
@@ -131,37 +131,38 @@ Servy 使用 AES 安全加密存储的密码。更多细节见[安全性](./Secu
 
 ## 功能
 
-- **运行任意内容：** 将可执行文件、脚本或批处理文件包装为原生 Windows 服务。
-- **智能恢复：** 根据自定义健康监控规则自动重启服务或整台主机。
-- **灵活的生命周期钩子：** 在每个阶段（启动前、启动后、停止前、停止后）执行自定义代码。
-- **日志轮转：** 按大小或日期轮转日志，并在 Manager 控制台中实时尾随。
-- **安全凭据：** 使用行业标准 AES 加密存储服务账户密码。
-- **实时监控：** 集成 CPU 与内存性能跟踪。
-- **依赖映射：** 可视化依赖树，便于排查启动顺序。
+*   **运行任意内容：** 将可执行文件、脚本或批处理文件包装为原生 Windows 服务。
+*   **智能恢复：** 根据自定义健康监控规则自动重启服务或整台主机。
+*   **灵活的生命周期钩子：** 在每个阶段（启动前、启动后、停止前、停止后）执行自定义代码。
+*   **日志轮转：** 按大小或日期轮转日志，并在 Manager 控制台中实时尾随。
+*   **安全凭据：** 使用行业标准 AES 加密存储服务账户密码。
+*   **实时监控：** 集成 CPU 与内存性能跟踪。
+*   **依赖映射：** 可视化依赖树，便于排查启动顺序。
 
 ## 可用性
 
 Servy 桌面应用提供多个版本，覆盖现代与较旧系统：
 
-- **.NET 10.0+（推荐）**
-  - 自包含安装程序
-  - 无需预先安装任何 .NET 运行时
+*   **.NET 10.0+（推荐）**
+    *   自包含安装程序
+    *   无需预先安装任何 .NET 运行时
 
-- **.NET Framework 4.8（适用于较旧系统）**
-  - 标准安装包
-  - 需要 .NET Framework 4.8 Runtime
+*   **.NET Framework 4.8（适用于较旧系统）**
+    *   标准安装包
+    *   需要 .NET Framework 4.8 Runtime
 
 ## 使用方法
 
-1. **启动：** 运行 Servy 桌面应用（`Servy.exe`）。
-1. **配置：** 在“Service Details”（Main）选项卡中输入应用路径与服务详细信息。
-1. **选项：** 在相应选项卡中自定义环境变量、日志偏好与恢复操作。
-1. **安装：** 点击“Install”按钮，向 Windows Service Control Manager（SCM）注册服务。
-1. **管理：** 使用 Servy Manager 监控新服务的性能并浏览日志。
+1.  **启动：** 运行 Servy 桌面应用（`Servy.exe`）。
+2.  **配置：** 在“Service Details”（Main）选项卡中输入应用路径与服务详细信息。
+3.  **选项：** 在相应选项卡中自定义环境变量、日志偏好与恢复操作。
+4.  **安装：** 点击“Install”按钮，向 Windows Service Control Manager（SCM）注册服务。
+5.  **管理：** 使用 Servy Manager 监控新服务的性能并浏览日志。
 
 ## 另请参阅
-- [概览](./Overview)
-- [使用说明](./Usage)
-- [Servy Manager](./Servy-Manager)
-- [Servy CLI](./Servy-CLI)
-- [Servy PowerShell 模块](./Servy-PowerShell-Module)
+
+*   [概览](./Overview)
+*   [使用说明](./Usage)
+*   [Servy Manager](./Servy-Manager)
+*   [Servy CLI](./Servy-CLI)
+*   [Servy PowerShell 模块](./Servy-PowerShell-Module)
